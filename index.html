@@ -219,17 +219,18 @@
         <button type="button" data-filter="Team Sports" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Team Sports</button>
       </div>
 
-      <!-- Color-Coded Division Legend (Official 7 Divisions) -->
-      <div id="divisionColorLegend" class="hidden mb-5 p-3 rounded-xl bg-navy-900/90 border border-gold-400/20 flex flex-wrap items-center gap-2 text-[11px] font-bold">
-        <span class="text-slate-300 uppercase tracking-wider mr-1">Division Guide:</span>
-        <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 border border-sky-400/60">Under-11 Boys</span>
-        <span class="px-2.5 py-1 rounded-md bg-pink-500/20 text-pink-200 border border-pink-400/60">Under-11 Girls</span>
-        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/60">11–18 Years Boys</span>
-        <span class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-200 border border-rose-400/60">11–18 Years Girls</span>
-        <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/60">Above 18 Years Boys</span>
-        <span class="px-2.5 py-1 rounded-md bg-gold-500/20 text-gold-200 border border-gold-400/60">Open</span>
-        <span class="px-2.5 py-1 rounded-md bg-crimson-600/25 text-red-200 border border-crimson-500/70">Team Sports</span>
-        <span class="px-2.5 py-1 rounded-md bg-teal-400/25 text-teal-100 border border-teal-300/80">Open Cricket Tournament</span>
+      <!-- Interactive Clickable Division Filter Bar -->
+      <div id="divisionColorLegend" class="hidden mb-5 p-3 rounded-xl bg-navy-900/90 border border-gold-400/25 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+        <span class="text-slate-300 uppercase tracking-wider mr-1">Filter by Division:</span>
+        <button type="button" data-div-filter="All" class="div-filter-btn px-3 py-1.5 rounded-lg bg-gold-500 text-navy-950 border border-gold-300 transition ring-2 ring-white/80">All Divisions</button>
+        <button type="button" data-div-filter="Under-11 Boys" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-sky-500/20 text-sky-200 border border-sky-400/60 hover:bg-sky-500/35 transition">Under-11 Boys</button>
+        <button type="button" data-div-filter="Under-11 Girls" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-pink-500/20 text-pink-200 border border-pink-400/60 hover:bg-pink-500/35 transition">Under-11 Girls</button>
+        <button type="button" data-div-filter="11–18 Years Boys" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-200 border border-emerald-400/60 hover:bg-emerald-500/35 transition">11–18 Years Boys</button>
+        <button type="button" data-div-filter="11–18 Years Girls" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-200 border border-rose-400/60 hover:bg-rose-500/35 transition">11–18 Years Girls</button>
+        <button type="button" data-div-filter="Above 18 Years Boys" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-purple-500/20 text-purple-200 border border-purple-400/60 hover:bg-purple-500/35 transition">Above 18 Years Boys</button>
+        <button type="button" data-div-filter="Open" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-gold-500/20 text-gold-200 border border-gold-400/60 hover:bg-gold-500/35 transition">Open</button>
+        <button type="button" data-div-filter="SANTURI GP WISE (6 Teams)" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-crimson-600/25 text-red-200 border border-crimson-500/70 hover:bg-crimson-600/40 transition">SANTURI GP WISE (6 Teams)</button>
+        <button type="button" data-div-filter="Open Cricket Tournament" class="div-filter-btn px-2.5 py-1.5 rounded-lg bg-teal-400/25 text-teal-100 border border-teal-300/80 hover:bg-teal-400/40 transition">Open Cricket Tournament</button>
       </div>
 
       <!-- Dynamic Olympic Events Container -->
@@ -872,9 +873,10 @@
                     <button type="button" data-div-preset="11–18 Years Girls" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/50">11–18 Years Girls</button>
                     <button type="button" data-div-preset="Above 18 Years Boys" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50">Above 18 Years Boys</button>
                     <button type="button" data-div-preset="Open" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-gold-500/20 text-gold-200 border border-gold-400/50">Open</button>
-                    <button type="button" data-div-preset="Team Sports" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-crimson-600/25 text-red-200 border border-crimson-500/60">Team Sports</button>
+                    <button type="button" data-div-preset="SANTURI GP WISE (6 Teams)" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-crimson-600/25 text-red-200 border border-crimson-500/60">SANTURI GP WISE (6 Teams)</button>
                     <button type="button" data-div-preset="Open Cricket Tournament" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-teal-400/25 text-teal-100 border border-teal-300/70">Open Cricket Tournament</button>
                   </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Use <strong>SANTURI GP WISE (6 Teams)</strong> for all GP-wise team sports (Cricket, Football &amp; Volleyball); use <strong>Open Cricket Tournament</strong> only for Knockout Cricket.</p>
                 </div>
 
                 <!-- Event Dates Selection & Reporting Time -->
@@ -1158,6 +1160,7 @@
 
       let state = loadState();
       let activeSportFilter = 'All';
+      let activeDivisionFilter = 'All';
       let activeEventViewMode = 'day';
       let activeSelectedDay = 'All';
       let publicEventSearchQuery = '';
@@ -1310,15 +1313,22 @@
         return cat || 'Track & Field';
       }
 
+      function isOpenKnockoutCricket(division, sportName) {
+        const d = String(division || '').trim().toLowerCase();
+        const n = String(sportName || '').trim().toLowerCase();
+        if (/open\s*cricket/.test(d)) return true;
+        if (/team|santuri|gp\s*wise|6\s*team/.test(d) || /gp\s*wise|santuri/.test(n)) return false;
+        return (/knock\s*-?\s*out/.test(n) || /knock\s*-?\s*out/.test(d) || /open\s*cricket/.test(n)) && /cricket/.test(n + ' ' + d);
+      }
+
       function getDivisionTheme(division, sportName) {
         const raw = (division || 'Open').trim();
         const d = raw.toLowerCase();
-        const combined = (raw + ' ' + (sportName || '')).toLowerCase();
         const isGirl = /girl|women|woman|female/.test(d);
-        if (/cricket/.test(combined)) {
+        if (isOpenKnockoutCricket(raw, sportName)) {
           return { pill: 'bg-teal-400/25 text-teal-100 border-teal-300/90', border: 'border-l-4 border-l-teal-400', label: raw };
         }
-        if (/team/.test(d)) {
+        if (/team|santuri|gp\s*wise|6\s*team/.test(d)) {
           return { pill: 'bg-crimson-600/25 text-red-100 border-crimson-500/80', border: 'border-l-4 border-l-crimson-500', label: raw };
         }
         if (/above\s*18|18\+|over\s*18/.test(d)) {
@@ -1352,6 +1362,23 @@
         };
         if (!endStr || endStr === startStr) return fmt(startStr);
         return fmt(startStr) + ' – ' + fmt(endStr);
+      }
+
+      function matchesDivisionFilter(sp, filterVal) {
+        if (!filterVal || filterVal === 'All') return true;
+        const div = String(sp.division || '').trim().toLowerCase();
+        const name = String(sp.name || '').trim().toLowerCase();
+        const combined = div + ' ' + name;
+        const f = filterVal.toLowerCase();
+        if (f === 'open cricket tournament') return isOpenKnockoutCricket(sp.division, sp.name);
+        if (f === 'santuri gp wise (6 teams)' || f === 'team sports') return !isOpenKnockoutCricket(sp.division, sp.name) && (/team|santuri|gp\s*wise|6\s*team/.test(div) || normalizeCategory(sp.category).toLowerCase() === 'team sports');
+        if (f === 'under-11 boys') return /under\s*-?\s*11|u-?11/.test(div) && /boy|men|male/.test(div);
+        if (f === 'under-11 girls') return /under\s*-?\s*11|u-?11/.test(div) && /girl|women|female/.test(div);
+        if (f === '11–18 years boys') return /11\s*[–—-]\s*18|11\s*to\s*18/.test(div) && /boy|men|male/.test(div);
+        if (f === '11–18 years girls') return /11\s*[–—-]\s*18|11\s*to\s*18/.test(div) && /girl|women|female/.test(div);
+        if (f === 'above 18 years boys') return /above\s*18|18\+|over\s*18/.test(div);
+        if (f === 'open') return (div === 'open' || div === 'open category' || /\bopen\b/.test(div)) && !isOpenKnockoutCricket(sp.division, sp.name);
+        return div.includes(f);
       }
 
       function isRegistrationEligible(sp) {
@@ -1599,11 +1626,12 @@
         const filtered = state.sports.filter(sp => {
           const normCat = normalizeCategory(sp.category);
           const matchCat = activeSportFilter === 'All' || normCat === activeSportFilter;
+          const matchDiv = matchesDivisionFilter(sp, activeDivisionFilter);
           const matchQ = !q ||
             sp.name.toLowerCase().includes(q) ||
             (sp.division || '').toLowerCase().includes(q) ||
             normCat.toLowerCase().includes(q);
-          return matchCat && matchQ;
+          return matchCat && matchDiv && matchQ;
         });
 
         if (activeEventViewMode === 'day') {
@@ -2147,6 +2175,25 @@
       document.getElementById('publicEventSearch').addEventListener('input', (e) => {
         publicEventSearchQuery = e.target.value || '';
         renderSportsGrid();
+      });
+
+      function updateDivisionFilterUI() {
+        document.querySelectorAll('.div-filter-btn').forEach(b => {
+          const isActive = b.getAttribute('data-div-filter') === activeDivisionFilter;
+          b.classList.toggle('ring-2', isActive);
+          b.classList.toggle('ring-white', isActive);
+          b.classList.toggle('scale-[1.03]', isActive);
+          b.classList.toggle('opacity-70', !isActive && activeDivisionFilter !== 'All');
+        });
+      }
+
+      document.querySelectorAll('.div-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = btn.getAttribute('data-div-filter');
+          activeDivisionFilter = (activeDivisionFilter === picked && picked !== 'All') ? 'All' : picked;
+          updateDivisionFilterUI();
+          renderSportsGrid();
+        });
       });
 
       document.querySelectorAll('.sport-filter-btn').forEach(btn => {
