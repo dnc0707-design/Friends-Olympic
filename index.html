@@ -215,20 +215,21 @@
       <!-- Category Filter Bar (visible in both modes to narrow down by discipline) -->
       <div id="sportFilterBar" class="flex flex-wrap items-center gap-2 mb-6">
         <button type="button" data-filter="All" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition">All Categories</button>
-        <button type="button" data-filter="Track & Road" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Track &amp; Road</button>
-        <button type="button" data-filter="Field Events" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Field Events</button>
+        <button type="button" data-filter="Track & Field" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Track &amp; Field</button>
         <button type="button" data-filter="Team Sports" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Team Sports</button>
       </div>
 
-      <!-- Color-Coded Division Legend (Easy Village-Friendly Visual Guide) -->
+      <!-- Color-Coded Division Legend (Official 7 Divisions) -->
       <div id="divisionColorLegend" class="hidden mb-5 p-3 rounded-xl bg-navy-900/90 border border-gold-400/20 flex flex-wrap items-center gap-2 text-[11px] font-bold">
-        <span class="text-slate-300 uppercase tracking-wider mr-1">Division Color Guide:</span>
-        <span class="px-2.5 py-1 rounded-md bg-pink-500/20 text-pink-200 border border-pink-400/60">Girls / Women</span>
-        <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 border border-sky-400/60">Boys / Men</span>
-        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/60">Sub-Junior / U-14</span>
-        <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/60">Junior / U-19</span>
-        <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/60">Senior</span>
+        <span class="text-slate-300 uppercase tracking-wider mr-1">Division Guide:</span>
+        <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 border border-sky-400/60">Under-11 Boys</span>
+        <span class="px-2.5 py-1 rounded-md bg-pink-500/20 text-pink-200 border border-pink-400/60">Under-11 Girls</span>
+        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/60">11–18 Years Boys</span>
+        <span class="px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-200 border border-rose-400/60">11–18 Years Girls</span>
+        <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/60">Above 18 Years Boys</span>
         <span class="px-2.5 py-1 rounded-md bg-gold-500/20 text-gold-200 border border-gold-400/60">Open</span>
+        <span class="px-2.5 py-1 rounded-md bg-crimson-600/25 text-red-200 border border-crimson-500/70">Team Sports</span>
+        <span class="px-2.5 py-1 rounded-md bg-teal-400/25 text-teal-100 border border-teal-300/80">Open Cricket Tournament</span>
       </div>
 
       <!-- Dynamic Olympic Events Container -->
@@ -857,22 +858,22 @@
                 <div class="sm:col-span-3">
                   <label for="newSportCategory" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Discipline</label>
                   <select id="newSportCategory" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white">
-                    <option value="Track & Road">Track &amp; Road (Athletics / Marathon)</option>
-                    <option value="Field Events">Field Events (Athletics)</option>
+                    <option value="Track & Field">Track &amp; Field (Athletics / Marathon)</option>
                     <option value="Team Sports">Team Sports (No Online Reg)</option>
                   </select>
                 </div>
                 <div class="sm:col-span-4">
                   <label for="newSportDivision" class="block text-[11px] font-bold uppercase text-gold-300 mb-1">Division (Auto Color-Coded)</label>
-                  <input id="newSportDivision" type="text" placeholder="e.g., Boys U-14, Girls, Men, Open" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
+                  <input id="newSportDivision" type="text" placeholder="e.g., Under-11 Boys, 11–18 Years Girls" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
                   <div class="flex flex-wrap gap-1 mt-1.5">
-                    <button type="button" data-div-preset="Girls" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/50">Girls</button>
-                    <button type="button" data-div-preset="Women" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/50">Women</button>
-                    <button type="button" data-div-preset="Boys" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/50">Boys</button>
-                    <button type="button" data-div-preset="Sub-Jr (U-14)" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">U-14</button>
-                    <button type="button" data-div-preset="Junior (U-19)" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50">U-19</button>
-                    <button type="button" data-div-preset="Senior / Men" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50">Senior</button>
+                    <button type="button" data-div-preset="Under-11 Boys" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/50">Under-11 Boys</button>
+                    <button type="button" data-div-preset="Under-11 Girls" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/50">Under-11 Girls</button>
+                    <button type="button" data-div-preset="11–18 Years Boys" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">11–18 Years Boys</button>
+                    <button type="button" data-div-preset="11–18 Years Girls" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-400/50">11–18 Years Girls</button>
+                    <button type="button" data-div-preset="Above 18 Years Boys" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50">Above 18 Years Boys</button>
                     <button type="button" data-div-preset="Open" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-gold-500/20 text-gold-200 border border-gold-400/50">Open</button>
+                    <button type="button" data-div-preset="Team Sports" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-crimson-600/25 text-red-200 border border-crimson-500/60">Team Sports</button>
+                    <button type="button" data-div-preset="Open Cricket Tournament" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-teal-400/25 text-teal-100 border border-teal-300/70">Open Cricket Tournament</button>
                   </div>
                 </div>
 
@@ -1301,48 +1302,45 @@
         ).length;
       }
 
-      function getDivisionTheme(division) {
-        const d = String(division || 'Open').toLowerCase();
-        if (/girl|women|woman|female|ladies|lady|mahila/.test(d)) {
-          return {
-            pill: 'bg-pink-500/25 text-pink-100 border-pink-400/80',
-            border: 'border-l-4 border-l-pink-500',
-            label: division || 'Girls / Women'
-          };
+      function normalizeCategory(cat) {
+        const c = String(cat || '').trim().toLowerCase();
+        if (c === 'track & road' || c === 'field events' || c === 'track & field') {
+          return 'Track & Field';
         }
-        if (/sub.?j|u-?12|u-?14|u-?15|under.?14|kid|child/.test(d)) {
-          return {
-            pill: 'bg-emerald-500/25 text-emerald-100 border-emerald-400/80',
-            border: 'border-l-4 border-l-emerald-500',
-            label: division || 'Sub-Junior'
-          };
+        return cat || 'Track & Field';
+      }
+
+      function getDivisionTheme(division, sportName) {
+        const raw = (division || 'Open').trim();
+        const d = raw.toLowerCase();
+        const combined = (raw + ' ' + (sportName || '')).toLowerCase();
+        const isGirl = /girl|women|woman|female/.test(d);
+        if (/cricket/.test(combined)) {
+          return { pill: 'bg-teal-400/25 text-teal-100 border-teal-300/90', border: 'border-l-4 border-l-teal-400', label: raw };
         }
-        if (/junior|jr|u-?17|u-?18|u-?19|under.?19|youth/.test(d)) {
-          return {
-            pill: 'bg-amber-500/25 text-amber-100 border-amber-400/80',
-            border: 'border-l-4 border-l-amber-500',
-            label: division || 'Junior'
-          };
+        if (/team/.test(d)) {
+          return { pill: 'bg-crimson-600/25 text-red-100 border-crimson-500/80', border: 'border-l-4 border-l-crimson-500', label: raw };
+        }
+        if (/above\s*18|18\+|over\s*18/.test(d)) {
+          return { pill: 'bg-purple-500/25 text-purple-100 border-purple-400/80', border: 'border-l-4 border-l-purple-500', label: raw };
+        }
+        if (/11\s*[–—-]\s*18|11\s*to\s*18/.test(d)) {
+          return isGirl
+            ? { pill: 'bg-rose-500/25 text-rose-100 border-rose-400/80', border: 'border-l-4 border-l-rose-500', label: raw }
+            : { pill: 'bg-emerald-500/25 text-emerald-100 border-emerald-400/80', border: 'border-l-4 border-l-emerald-500', label: raw };
+        }
+        if (/under\s*-?\s*11|u-?11/.test(d)) {
+          return isGirl
+            ? { pill: 'bg-pink-500/25 text-pink-100 border-pink-400/80', border: 'border-l-4 border-l-pink-500', label: raw }
+            : { pill: 'bg-sky-500/25 text-sky-100 border-sky-400/80', border: 'border-l-4 border-l-sky-500', label: raw };
+        }
+        if (isGirl) {
+          return { pill: 'bg-pink-500/25 text-pink-100 border-pink-400/80', border: 'border-l-4 border-l-pink-500', label: raw };
         }
         if (/boy|men|man|male/.test(d)) {
-          return {
-            pill: 'bg-sky-500/25 text-sky-100 border-sky-400/80',
-            border: 'border-l-4 border-l-sky-500',
-            label: division || 'Boys / Men'
-          };
+          return { pill: 'bg-sky-500/25 text-sky-100 border-sky-400/80', border: 'border-l-4 border-l-sky-500', label: raw };
         }
-        if (/senior|sr|veteran|40\+|35\+/.test(d)) {
-          return {
-            pill: 'bg-purple-500/25 text-purple-100 border-purple-400/80',
-            border: 'border-l-4 border-l-purple-500',
-            label: division || 'Senior'
-          };
-        }
-        return {
-          pill: 'bg-gold-500/20 text-gold-100 border-gold-400/80',
-          border: 'border-l-4 border-l-gold-400',
-          label: division || 'Open'
-        };
+        return { pill: 'bg-gold-500/20 text-gold-100 border-gold-400/80', border: 'border-l-4 border-l-gold-400', label: raw };
       }
 
       function formatEventDateRange(startStr, endStr) {
@@ -1358,9 +1356,9 @@
 
       function isRegistrationEligible(sp) {
         if (!sp) return false;
-        const cat = String(sp.category || '').toLowerCase();
+        const cat = normalizeCategory(sp.category).toLowerCase();
         const name = String(sp.name || '').toLowerCase();
-        return cat === 'track & road' || cat === 'field events' || /marathon|athletic/.test(name);
+        return cat === 'track & field' || /marathon|athletic/.test(name);
       }
 
       function openTermsModal(sport) {
@@ -1407,8 +1405,7 @@
       }
 
       function getCategoryBadgeStyle(cat) {
-        if (cat === 'Track & Road') return 'bg-gold-500/15 text-gold-300 border-gold-400/30';
-        if (cat === 'Field Events') return 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+        if (normalizeCategory(cat) === 'Track & Field') return 'bg-gold-500/15 text-gold-300 border-gold-400/30';
         return 'bg-crimson-600/20 text-red-300 border-crimson-500/35';
       }
 
@@ -1471,8 +1468,9 @@
       function renderOlympicEventRow(sp) {
         const sportKey = getSportKey(sp);
         const count = getSportPlayerCount(sp);
-        const badgeClass = getCategoryBadgeStyle(sp.category);
-        const divTheme = getDivisionTheme(sp.division);
+        const catLabel = normalizeCategory(sp.category);
+        const badgeClass = getCategoryBadgeStyle(catLabel);
+        const divTheme = getDivisionTheme(sp.division, sp.name);
         const dateLabel = formatEventDateRange(sp.startDate, sp.endDate);
         const canRegister = isRegistrationEligible(sp);
         return `
@@ -1488,7 +1486,7 @@
               <!-- Event Core Info -->
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${badgeClass}">${escapeHtml(sp.category)}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${badgeClass}">${escapeHtml(catLabel)}</span>
                   ${canRegister ? `<span class="text-[11px] font-bold ${sp.open ? 'text-emerald-400' : 'text-slate-400'}">• ${sp.open ? 'Registration Open' : 'Closed'}</span><span class="text-[11px] text-slate-400">• ${count} registered</span>` : ''}
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
@@ -1521,15 +1519,16 @@
       function renderCategoryCard(sp) {
         const sportKey = getSportKey(sp);
         const count = getSportPlayerCount(sp);
-        const badgeClass = getCategoryBadgeStyle(sp.category);
-        const divTheme = getDivisionTheme(sp.division);
+        const catLabel = normalizeCategory(sp.category);
+        const badgeClass = getCategoryBadgeStyle(catLabel);
+        const divTheme = getDivisionTheme(sp.division, sp.name);
         const dateLabel = formatEventDateRange(sp.startDate, sp.endDate);
         const canRegister = isRegistrationEligible(sp);
         return `
           <div class="glass-card ${divTheme.border} rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${badgeClass}">${escapeHtml(sp.category)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${badgeClass}">${escapeHtml(catLabel)}</span>
                 ${canRegister ? `<span class="text-[11px] font-bold ${sp.open ? 'text-emerald-400' : 'text-slate-400'}">${sp.open ? 'Open' : 'Closed'}</span>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-2 mt-3">
@@ -1598,11 +1597,12 @@
 
         const q = publicEventSearchQuery.trim().toLowerCase();
         const filtered = state.sports.filter(sp => {
-          const matchCat = activeSportFilter === 'All' || sp.category === activeSportFilter;
+          const normCat = normalizeCategory(sp.category);
+          const matchCat = activeSportFilter === 'All' || normCat === activeSportFilter;
           const matchQ = !q ||
             sp.name.toLowerCase().includes(q) ||
             (sp.division || '').toLowerCase().includes(q) ||
-            (sp.category || '').toLowerCase().includes(q);
+            normCat.toLowerCase().includes(q);
           return matchCat && matchQ;
         });
 
@@ -1691,12 +1691,12 @@
             return;
           }
 
-          const categoriesOrder = ['Track & Road', 'Field Events', 'Team Sports'];
-          const extraCats = Array.from(new Set(filtered.map(s => s.category))).filter(c => !categoriesOrder.includes(c));
-          const allCats = categoriesOrder.concat(extraCats).filter(c => filtered.some(s => s.category === c));
+          const categoriesOrder = ['Track & Field', 'Team Sports'];
+          const extraCats = Array.from(new Set(filtered.map(s => normalizeCategory(s.category)))).filter(c => !categoriesOrder.includes(c));
+          const allCats = categoriesOrder.concat(extraCats).filter(c => filtered.some(s => normalizeCategory(s.category) === c));
 
           grid.innerHTML = allCats.map(cat => {
-            const items = filtered.filter(s => s.category === cat);
+            const items = filtered.filter(s => normalizeCategory(s.category) === cat);
             return `
               <div class="space-y-3">
                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-gold-400/25">
@@ -1725,7 +1725,7 @@
         const currentlyChecked = new Set(Array.from(container.querySelectorAll('input:checked')).map(i => i.value));
         container.innerHTML = eligibleSports.map(sp => {
           const sportKey = getSportKey(sp);
-          const divTheme = getDivisionTheme(sp.division);
+          const divTheme = getDivisionTheme(sp.division, sp.name);
           const checked = currentlyChecked.has(sportKey) ? 'checked' : '';
           const disabled = sp.open ? '' : 'disabled';
           return `
@@ -1886,8 +1886,8 @@
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm font-black text-white">${escapeHtml(sp.name)}</span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase border ${getDivisionTheme(sp.division).pill}">${escapeHtml(sp.division || 'Open')}</span>
-                <span class="text-[11px] text-gold-300">(${escapeHtml(sp.category)})</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase border ${getDivisionTheme(sp.division, sp.name).pill}">${escapeHtml(sp.division || 'Open')}</span>
+                <span class="text-[11px] text-gold-300">(${escapeHtml(normalizeCategory(sp.category))})</span>
               </div>
               <div class="text-xs text-slate-300 mt-1">
                 <span class="text-gold-400 font-semibold">${escapeHtml(dateLabel)}</span> • ${escapeHtml(sp.time || '9:00 AM')} • ${getSportPlayerCount(sp)} players
@@ -1911,7 +1911,7 @@
             if (!sp) return;
             document.getElementById('editSportId').value = sp.id;
             document.getElementById('newSportName').value = sp.name;
-            document.getElementById('newSportCategory').value = sp.category;
+            document.getElementById('newSportCategory').value = normalizeCategory(sp.category);
             document.getElementById('newSportDivision').value = sp.division || '';
             document.getElementById('newSportStartDate').value = sp.startDate || '';
             document.getElementById('newSportEndDate').value = sp.endDate || '';
