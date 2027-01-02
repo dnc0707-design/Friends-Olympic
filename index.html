@@ -154,124 +154,158 @@
   </header>
 
   <main>
-    <!-- HERO SECTION -->
+    <!-- COMPACT HERO TITLE HEADER -->
     <section id="home" class="relative overflow-hidden border-b border-gold-400/20 bg-gradient-to-b from-navy-900 via-navy-950 to-navy-950">
-      <!-- Upfront Official Hero Banner (Compact Landscape, Full Uncropped) -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-5">
-        <div class="w-full rounded-2xl overflow-hidden border border-gold-400/35 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 shadow-2xl flex items-center justify-center p-1.5 sm:p-2">
-          <img id="heroBgImg"
-               src="https://raw.githubusercontent.com/dnc0707-design/Friends-Olympic/main/Friends_Olympic_Banner_2027.png"
-               alt="FRIENDS OLYMPIC 2027 Official Banner"
-               class="w-full max-h-[220px] sm:max-h-[280px] md:max-h-[320px] h-auto block object-contain rounded-xl mx-auto" />
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5 sm:pt-8 sm:pb-6 space-y-3">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-gold-400/40 text-xs sm:text-sm font-bold text-gold-300">
+          <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
+          <span id="heroOrgBadge">Organised by Netaji Eye Hospital • In Association with FRIENDS &amp; NDC Foundation</span>
         </div>
-      </div>
 
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <!-- Left Hero Content -->
-          <div class="lg:col-span-8 space-y-5">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-gold-400/40 text-xs sm:text-sm font-bold text-gold-300">
-              <span class="w-2 h-2 rounded-full bg-crimson-500 animate-pulse"></span>
-              <span id="heroOrgBadge">Organised by Netaji Eye Hospital • In Association with FRIENDS &amp; NDC Foundation</span>
-            </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none">
+          <span id="heroTitleMain" class="gold-gradient-text">FRIENDS OLYMPIC</span>
+          <span class="text-white block sm:inline"> 2027</span>
+        </h1>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none">
-              <span id="heroTitleMain" class="gold-gradient-text">FRIENDS OLYMPIC</span>
-              <span class="text-white block sm:inline"> 2027</span>
-            </h1>
-
-            <p id="heroSubtitle" class="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-              The grand multi-sport championship celebrating athletic spirit, unity, and grassroots talent at Ramchandrapur, Anandamela Math.
-            </p>
-
-            <!-- Venue & Editable Dates Cards -->
-            <div class="grid sm:grid-cols-2 gap-3.5 pt-1 max-w-2xl">
-              <div class="glass-card rounded-xl p-4 flex items-start gap-3">
-                <div class="p-2.5 rounded-lg bg-crimson-600/20 text-crimson-400 border border-crimson-500/30 shrink-0">
-                  <i data-lucide="map-pin" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <div class="text-[11px] uppercase tracking-wider font-bold text-gold-400">Official Venue</div>
-                  <div id="heroVenueText" class="text-sm sm:text-base font-extrabold text-white mt-0.5">Ramchandrapur, Anandamela Math</div>
-                </div>
-              </div>
-
-              <div class="glass-card rounded-xl p-4 flex items-start gap-3 relative">
-                <div class="p-2.5 rounded-lg bg-gold-500/20 text-gold-400 border border-gold-400/30 shrink-0">
-                  <i data-lucide="calendar-days" class="w-5 h-5"></i>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] uppercase tracking-wider font-bold text-gold-400">Event Dates</span>
-                    <button type="button" id="quickEditDateBtn" class="text-[10px] font-bold text-gold-300 underline hover:text-white">Edit in Admin</button>
-                  </div>
-                  <div id="heroDatesText" class="text-sm sm:text-base font-extrabold text-white mt-0.5">Dates to be announced soon</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Primary CTA Buttons -->
-            <div class="flex flex-wrap items-center gap-3.5 pt-3">
-              <button type="button" id="heroRegisterCta" class="championship-btn px-7 py-4 rounded-xl text-base sm:text-lg font-black text-white flex items-center gap-2.5 transition">
-                <i data-lucide="user-plus" class="w-5 h-5"></i>
-                <span id="heroRegBtnLabel">For Player Registration — Click Here</span>
-                <i data-lucide="arrow-right" class="w-5 h-5"></i>
-              </button>
-              <button type="button" id="heroExploreSportsBtn" class="px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-gold-300 bg-navy-800/90 border border-gold-400/35 hover:bg-navy-700 transition flex items-center gap-2">
-                <i data-lucide="trophy" class="w-5 h-5"></i>
-                <span>View All Sports</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Right Hero Crest & Live Stats -->
-          <div class="lg:col-span-4">
-            <div class="glass-card rounded-2xl p-6 text-center shadow-2xl relative overflow-hidden">
-              <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
-              <div class="w-full max-w-[270px] mx-auto rounded-2xl p-2.5 bg-navy-950/70 border border-gold-400/35 shadow-2xl">
-                <img src="https://raw.githubusercontent.com/dnc0707-design/Friends-Olympic/main/Community%2C%20Sports%20and%20Culture%20Emblem.png"
-                     alt="Friends Olympic 2027 Official Logo"
-                     class="w-full h-auto max-h-64 object-contain rounded-xl mx-auto" />
-              </div>
-              <div class="mt-4 text-xs uppercase tracking-widest font-bold text-gold-400">Official Championship Portal</div>
-              <div class="text-xl font-black text-white mt-1">Season 2027</div>
-              <div class="grid grid-cols-2 gap-3 mt-5">
-                <div class="bg-navy-950/70 rounded-xl p-3 border border-gold-400/15">
-                  <div id="statTotalSports" class="text-2xl font-black text-gold-400">0</div>
-                  <div class="text-[11px] font-semibold text-slate-300 uppercase">Sports Events</div>
-                </div>
-                <div class="bg-navy-950/70 rounded-xl p-3 border border-crimson-500/25">
-                  <div id="statTotalPlayers" class="text-2xl font-black text-crimson-400">0</div>
-                  <div class="text-[11px] font-semibold text-slate-300 uppercase">Registered</div>
-                </div>
-              </div>
-              <div id="heroRegStatusNote" class="mt-4 pt-4 border-t border-gold-400/15 text-xs font-semibold text-gold-300">
-                Player Registration Coming Soon
-              </div>
-            </div>
-          </div>
-        </div>
+        <p id="heroSubtitle" class="text-sm sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+          The grand multi-sport championship celebrating athletic spirit, unity, and grassroots talent at Ramchandrapur, Anandamela Math.
+        </p>
       </div>
     </section>
 
-    <!-- ALL SPORTS CATEGORIES SECTION -->
-    <section id="sports" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+    <!-- OLYMPIC SCHEDULE & EVENTS HUB (DAY-WISE & CATEGORY-WISE) — IMMEDIATELY BELOW HERO TITLE -->
+    <section id="sports" class="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
         <div>
-          <div class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Official Disciplines</div>
-          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">All Sports Categories</h2>
-          <p class="text-sm text-slate-300 mt-1">Tap any event below to jump straight into player registration with that sport pre-selected.</p>
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-gold-400">
+            <i data-lucide="calendar-range" class="w-4 h-4"></i>
+            <span>Official Olympic Schedule &amp; Disciplines</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Day-Wise &amp; Category-Wise Events</h2>
+          <p class="text-sm text-slate-300 mt-1">Switch between the official Day-Wise timeline and Category-Wise sports directory. Click any event for rules or registration.</p>
         </div>
-        <!-- Category Filter Pills -->
-        <div id="sportFilterBar" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="All" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition">All Sports</button>
-          <button type="button" data-filter="Track & Road" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Track &amp; Road</button>
-          <button type="button" data-filter="Field Events" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Field Events</button>
-          <button type="button" data-filter="Team Sports" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Team Sports</button>
+
+        <!-- View Mode Switcher + Search -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="inline-flex p-1 rounded-xl bg-navy-900 border border-gold-400/30">
+            <button type="button" id="viewModeDayBtn" data-view-mode="day"
+                    class="view-mode-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1.5 bg-gold-500 text-navy-950 transition">
+              <i data-lucide="calendar-days" class="w-4 h-4"></i>
+              <span>Day-Wise Schedule</span>
+            </button>
+            <button type="button" id="viewModeCategoryBtn" data-view-mode="category"
+                    class="view-mode-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1.5 text-slate-200 hover:text-white transition">
+              <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              <span>Category-Wise</span>
+            </button>
+          </div>
+          <div class="relative flex-1 sm:flex-initial">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="publicEventSearch" type="text" placeholder="Search sport..."
+                   class="w-full sm:w-44 pl-9 pr-3 py-2 rounded-xl bg-navy-900 border border-slate-700 focus:border-gold-400 focus:outline-none text-xs sm:text-sm text-white" />
+          </div>
         </div>
       </div>
 
-      <div id="sportsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+      <!-- Olympic Day-Wise Horizontal Date Ribbon (visible in Day-Wise mode) -->
+      <div id="dayRibbonWrap" class="mb-6 hidden">
+        <div id="dayRibbon" class="flex items-center gap-2.5 overflow-x-auto pb-2"></div>
+      </div>
+
+      <!-- Category Filter Bar (visible in both modes to narrow down by discipline) -->
+      <div id="sportFilterBar" class="flex flex-wrap items-center gap-2 mb-6">
+        <button type="button" data-filter="All" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-gold-500 text-navy-950 transition">All Categories</button>
+        <button type="button" data-filter="Track & Road" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Track &amp; Road</button>
+        <button type="button" data-filter="Field Events" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Field Events</button>
+        <button type="button" data-filter="Team Sports" class="sport-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-200 border border-gold-400/20 hover:border-gold-400/50 transition">Team Sports</button>
+      </div>
+
+      <!-- Color-Coded Division Legend (Easy Village-Friendly Visual Guide) -->
+      <div id="divisionColorLegend" class="hidden mb-5 p-3 rounded-xl bg-navy-900/90 border border-gold-400/20 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+        <span class="text-slate-300 uppercase tracking-wider mr-1">Division Color Guide:</span>
+        <span class="px-2.5 py-1 rounded-md bg-pink-500/20 text-pink-200 border border-pink-400/60">Girls / Women</span>
+        <span class="px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 border border-sky-400/60">Boys / Men</span>
+        <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-200 border border-emerald-400/60">Sub-Junior / U-14</span>
+        <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/60">Junior / U-19</span>
+        <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-200 border border-purple-400/60">Senior</span>
+        <span class="px-2.5 py-1 rounded-md bg-gold-500/20 text-gold-200 border border-gold-400/60">Open</span>
+      </div>
+
+      <!-- Dynamic Olympic Events Container -->
+      <div id="sportsGrid" class="space-y-6"></div>
+    </section>
+
+    <!-- CHAMPIONSHIP INFO, VENUE, DATES & OFFICIAL PORTAL CREST -->
+    <section class="py-8 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-gold-400/15">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-5">
+          <!-- Venue & Editable Dates Cards -->
+          <div class="grid sm:grid-cols-2 gap-3.5 max-w-2xl">
+            <div class="glass-card rounded-xl p-4 flex items-start gap-3">
+              <div class="p-2.5 rounded-lg bg-crimson-600/20 text-crimson-400 border border-crimson-500/30 shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-bold text-gold-400">Official Venue</div>
+                <div id="heroVenueText" class="text-sm sm:text-base font-extrabold text-white mt-0.5">Ramchandrapur, Anandamela Math</div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-4 flex items-start gap-3 relative">
+              <div class="p-2.5 rounded-lg bg-gold-500/20 text-gold-400 border border-gold-400/30 shrink-0">
+                <i data-lucide="calendar-days" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-gold-400">Event Dates</span>
+                  <button type="button" id="quickEditDateBtn" class="text-[10px] font-bold text-gold-300 underline hover:text-white">Edit in Admin</button>
+                </div>
+                <div id="heroDatesText" class="text-sm sm:text-base font-extrabold text-white mt-0.5">Dates to be announced soon</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <button type="button" id="heroRegisterCta" class="championship-btn px-7 py-4 rounded-xl text-base sm:text-lg font-black text-white flex items-center gap-2.5 transition">
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+              <span id="heroRegBtnLabel">For Player Registration — Click Here</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+            <button type="button" id="heroExploreSportsBtn" class="px-6 py-4 rounded-xl text-sm sm:text-base font-bold text-gold-300 bg-navy-800/90 border border-gold-400/35 hover:bg-navy-700 transition flex items-center gap-2">
+              <i data-lucide="trophy" class="w-5 h-5"></i>
+              <span>View All Sports</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Official Crest & Live Stats -->
+        <div class="lg:col-span-4">
+          <div class="glass-card rounded-2xl p-6 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
+            <div class="w-full max-w-[270px] mx-auto rounded-2xl p-2.5 bg-navy-950/70 border border-gold-400/35 shadow-2xl">
+              <img src="https://raw.githubusercontent.com/dnc0707-design/Friends-Olympic/main/Community%2C%20Sports%20and%20Culture%20Emblem.png"
+                   alt="Friends Olympic 2027 Official Logo"
+                   class="w-full h-auto max-h-64 object-contain rounded-xl mx-auto" />
+            </div>
+            <div class="mt-4 text-xs uppercase tracking-widest font-bold text-gold-400">Official Championship Portal</div>
+            <div class="text-xl font-black text-white mt-1">Season 2027</div>
+            <div class="grid grid-cols-2 gap-3 mt-5">
+              <div class="bg-navy-950/70 rounded-xl p-3 border border-gold-400/15">
+                <div id="statTotalSports" class="text-2xl font-black text-gold-400">0</div>
+                <div class="text-[11px] font-semibold text-slate-300 uppercase">Sports Events</div>
+              </div>
+              <div class="bg-navy-950/70 rounded-xl p-3 border border-crimson-500/25">
+                <div id="statTotalPlayers" class="text-2xl font-black text-crimson-400">0</div>
+                <div class="text-[11px] font-semibold text-slate-300 uppercase">Registered</div>
+              </div>
+            </div>
+            <div id="heroRegStatusNote" class="mt-4 pt-4 border-t border-gold-400/15 text-xs font-semibold text-gold-300">
+              Player Registration Coming Soon
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- PLAYER REGISTRATION SECTION (Shyamaprasad Cup Pattern) -->
@@ -374,7 +408,7 @@
             <h3 class="text-sm font-extrabold uppercase tracking-wider text-gold-400 border-b border-gold-400/20 pb-2 mb-3 flex items-center gap-2">
               <i data-lucide="medal" class="w-4 h-4"></i> 2. Select Sports Category *
             </h3>
-            <p class="text-xs text-slate-300 mb-3">Choose one or more sports you want to compete in:</p>
+            <p class="text-xs text-slate-300 mb-3">Online registration is available for <strong>Athletics &amp; Marathon</strong> events. Choose one or more events below:</p>
             <div id="regSportsCheckboxes" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
 
             <div id="teamNameWrapper" class="mt-4 hidden">
@@ -563,6 +597,16 @@
             <p class="text-xs text-slate-300 mt-2">Community development &amp; social welfare partner empowering youth sports across the region.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM OFFICIAL HERO BANNER SHOWCASE -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="w-full rounded-2xl overflow-hidden border border-gold-400/35 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 shadow-2xl flex items-center justify-center p-2 sm:p-3">
+        <img id="heroBgImg"
+             src="https://raw.githubusercontent.com/dnc0707-design/Friends-Olympic/main/Friends_Olympic_Banner_2027.png"
+             alt="FRIENDS OLYMPIC 2027 Official Banner"
+             class="w-full max-h-[260px] sm:max-h-[340px] md:max-h-[400px] h-auto block object-contain rounded-xl mx-auto" />
       </div>
     </section>
   </main>
@@ -813,14 +857,23 @@
                 <div class="sm:col-span-3">
                   <label for="newSportCategory" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Discipline</label>
                   <select id="newSportCategory" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white">
-                    <option value="Track & Road">Track &amp; Road</option>
-                    <option value="Field Events">Field Events</option>
-                    <option value="Team Sports">Team Sports</option>
+                    <option value="Track & Road">Track &amp; Road (Athletics / Marathon)</option>
+                    <option value="Field Events">Field Events (Athletics)</option>
+                    <option value="Team Sports">Team Sports (No Online Reg)</option>
                   </select>
                 </div>
                 <div class="sm:col-span-4">
-                  <label for="newSportDivision" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Division / Format</label>
-                  <input id="newSportDivision" type="text" placeholder="e.g., Open / Boys & Girls / 7-a-side" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
+                  <label for="newSportDivision" class="block text-[11px] font-bold uppercase text-gold-300 mb-1">Division (Auto Color-Coded)</label>
+                  <input id="newSportDivision" type="text" placeholder="e.g., Boys U-14, Girls, Men, Open" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    <button type="button" data-div-preset="Girls" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/50">Girls</button>
+                    <button type="button" data-div-preset="Women" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-200 border border-pink-400/50">Women</button>
+                    <button type="button" data-div-preset="Boys" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/50">Boys</button>
+                    <button type="button" data-div-preset="Sub-Jr (U-14)" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50">U-14</button>
+                    <button type="button" data-div-preset="Junior (U-19)" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50">U-19</button>
+                    <button type="button" data-div-preset="Senior / Men" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50">Senior</button>
+                    <button type="button" data-div-preset="Open" class="div-preset-btn px-2 py-0.5 rounded text-[10px] font-bold bg-gold-500/20 text-gold-200 border border-gold-400/50">Open</button>
+                  </div>
                 </div>
 
                 <!-- Event Dates Selection & Reporting Time -->
@@ -833,8 +886,8 @@
                   <input id="newSportEndDate" type="date" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
                 </div>
                 <div class="sm:col-span-4">
-                  <label for="newSportTime" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Reporting Time (Optional)</label>
-                  <input id="newSportTime" type="text" placeholder="e.g., 7:00 AM / 2:30 PM" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
+                  <label for="newSportTime" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Reporting Time</label>
+                  <input id="newSportTime" type="text" value="9:00 AM" placeholder="9:00 AM" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-sm text-white" />
                 </div>
 
                 <!-- Sport-Specific Terms & Conditions -->
@@ -1104,6 +1157,9 @@
 
       let state = loadState();
       let activeSportFilter = 'All';
+      let activeEventViewMode = 'day';
+      let activeSelectedDay = 'All';
+      let publicEventSearchQuery = '';
       let adminUnlocked = false;
       let uploadedPlayerPhoto = '';
       let uploadedDocs = { aadhaarFront: '', aadhaarBack: '', voterFront: '', voterBack: '', admitCard: '' };
@@ -1232,8 +1288,61 @@
         document.getElementById('adminPlayerCountBadge').textContent = String(state.players.length);
       }
 
-      function getSportPlayerCount(sportName) {
-        return state.players.filter(p => Array.isArray(p.sports) && p.sports.includes(sportName)).length;
+      function getSportKey(sp) {
+        const div = (sp.division || '').trim();
+        return div ? sp.name + ' (' + div + ')' : sp.name;
+      }
+
+      function getSportPlayerCount(spOrName) {
+        const key = typeof spOrName === 'string' ? spOrName : getSportKey(spOrName);
+        const rawName = typeof spOrName === 'string' ? spOrName : spOrName.name;
+        return state.players.filter(p =>
+          Array.isArray(p.sports) && (p.sports.includes(key) || (key === rawName && p.sports.includes(rawName)))
+        ).length;
+      }
+
+      function getDivisionTheme(division) {
+        const d = String(division || 'Open').toLowerCase();
+        if (/girl|women|woman|female|ladies|lady|mahila/.test(d)) {
+          return {
+            pill: 'bg-pink-500/25 text-pink-100 border-pink-400/80',
+            border: 'border-l-4 border-l-pink-500',
+            label: division || 'Girls / Women'
+          };
+        }
+        if (/sub.?j|u-?12|u-?14|u-?15|under.?14|kid|child/.test(d)) {
+          return {
+            pill: 'bg-emerald-500/25 text-emerald-100 border-emerald-400/80',
+            border: 'border-l-4 border-l-emerald-500',
+            label: division || 'Sub-Junior'
+          };
+        }
+        if (/junior|jr|u-?17|u-?18|u-?19|under.?19|youth/.test(d)) {
+          return {
+            pill: 'bg-amber-500/25 text-amber-100 border-amber-400/80',
+            border: 'border-l-4 border-l-amber-500',
+            label: division || 'Junior'
+          };
+        }
+        if (/boy|men|man|male/.test(d)) {
+          return {
+            pill: 'bg-sky-500/25 text-sky-100 border-sky-400/80',
+            border: 'border-l-4 border-l-sky-500',
+            label: division || 'Boys / Men'
+          };
+        }
+        if (/senior|sr|veteran|40\+|35\+/.test(d)) {
+          return {
+            pill: 'bg-purple-500/25 text-purple-100 border-purple-400/80',
+            border: 'border-l-4 border-l-purple-500',
+            label: division || 'Senior'
+          };
+        }
+        return {
+          pill: 'bg-gold-500/20 text-gold-100 border-gold-400/80',
+          border: 'border-l-4 border-l-gold-400',
+          label: division || 'Open'
+        };
       }
 
       function formatEventDateRange(startStr, endStr) {
@@ -1245,6 +1354,13 @@
         };
         if (!endStr || endStr === startStr) return fmt(startStr);
         return fmt(startStr) + ' – ' + fmt(endStr);
+      }
+
+      function isRegistrationEligible(sp) {
+        if (!sp) return false;
+        const cat = String(sp.category || '').toLowerCase();
+        const name = String(sp.name || '').toLowerCase();
+        return cat === 'track & road' || cat === 'field events' || /marathon|athletic/.test(name);
       }
 
       function openTermsModal(sport) {
@@ -1263,7 +1379,7 @@
               <span class="text-xs font-bold text-gold-300">${escapeHtml(sport.category)} • ${escapeHtml(sport.division || 'Open')}</span>
             </div>
             <div class="text-xs text-slate-300">
-              <strong class="text-gold-400">Event Date:</strong> ${escapeHtml(dateLabel)}${sport.time ? ' &nbsp;|&nbsp; <strong class="text-gold-400">Reporting:</strong> ' + escapeHtml(sport.time) : ''}
+              <strong class="text-gold-400">Event Date:</strong> ${escapeHtml(dateLabel)} &nbsp;|&nbsp; <strong class="text-gold-400">Reporting:</strong> ${escapeHtml(sport.time || '9:00 AM')}
             </div>
           `;
           metaEl.classList.remove('hidden');
@@ -1296,89 +1412,45 @@
         return 'bg-crimson-600/20 text-red-300 border-crimson-500/35';
       }
 
-      function renderSportsGrid() {
-        const grid = document.getElementById('sportsGrid');
-        const filterBar = document.getElementById('sportFilterBar');
-        filterBar.classList.toggle('hidden', state.sports.length === 0);
-
-        if (state.sports.length === 0) {
-          grid.innerHTML = `
-            <div class="col-span-full glass-card rounded-2xl p-8 sm:p-10 text-center space-y-3">
-              <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/15 border border-gold-400/35 flex items-center justify-center text-gold-400">
-                <i data-lucide="trophy" class="w-7 h-7"></i>
-              </div>
-              <h3 class="text-lg sm:text-xl font-black text-white">Sports Categories Coming Soon</h3>
-              <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
-                No sports have been published yet. Official sports categories added from the Admin Panel will appear here automatically.
-              </p>
-              <div class="pt-1">
-                <button type="button" id="emptyAddSportsAdminBtn" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/35 text-xs font-bold text-gold-300 transition">
-                  Admin: Add Sports Categories
-                </button>
-              </div>
-            </div>
-          `;
-          const addBtn = document.getElementById('emptyAddSportsAdminBtn');
-          if (addBtn) addBtn.addEventListener('click', () => openAdminModal('sports'));
-          renderIcons();
-          return;
+      function expandSportDates(sp) {
+        if (!sp.startDate) return ['TBA'];
+        const start = new Date(sp.startDate + 'T00:00:00');
+        if (isNaN(start.getTime())) return ['TBA'];
+        const end = sp.endDate ? new Date(sp.endDate + 'T00:00:00') : start;
+        const validEnd = (!isNaN(end.getTime()) && end >= start) ? end : start;
+        const days = [];
+        const cur = new Date(start.getTime());
+        let guard = 0;
+        while (cur <= validEnd && guard < 30) {
+          const y = cur.getFullYear();
+          const m = String(cur.getMonth() + 1).padStart(2, '0');
+          const d = String(cur.getDate()).padStart(2, '0');
+          days.push(`${y}-${m}-${d}`);
+          cur.setDate(cur.getDate() + 1);
+          guard++;
         }
+        return days.length ? days : ['TBA'];
+      }
 
-        const filtered = activeSportFilter === 'All'
-          ? state.sports
-          : state.sports.filter(sp => sp.category === activeSportFilter);
+      function formatDayHeader(isoDate, dayIndex) {
+        if (isoDate === 'TBA') return { badge: 'TBA', title: 'Dates To Be Announced', short: 'TBA', weekday: 'OPEN' };
+        const d = new Date(isoDate + 'T00:00:00');
+        if (isNaN(d.getTime())) return { badge: 'DAY ' + dayIndex, title: isoDate, short: isoDate, weekday: '' };
+        const weekday = d.toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase();
+        const short = d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+        const full = d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        return { badge: 'DAY ' + dayIndex, title: full, short, weekday };
+      }
 
-        if (filtered.length === 0) {
-          grid.innerHTML = '<div class="col-span-full glass-card rounded-2xl p-6 text-center text-sm text-slate-300">No sports in this category yet.</div>';
-          return;
-        }
-
-        grid.innerHTML = filtered.map(sp => {
-          const count = getSportPlayerCount(sp.name);
-          const badgeClass = getCategoryBadgeStyle(sp.category);
-          const dateLabel = formatEventDateRange(sp.startDate, sp.endDate);
-          return `
-            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${badgeClass}">${escapeHtml(sp.category)}</span>
-                  <span class="text-[11px] font-bold ${sp.open ? 'text-emerald-400' : 'text-slate-400'}">${sp.open ? 'Open' : 'Closed'}</span>
-                </div>
-                <h3 class="text-lg font-black text-white mt-3">${escapeHtml(sp.name)}</h3>
-                <p class="text-xs text-slate-300 mt-1">${escapeHtml(sp.division || 'Open Category')}</p>
-                <div class="mt-3 p-2.5 rounded-xl bg-navy-950/80 border border-gold-400/20 text-[11px] space-y-1">
-                  <div class="flex items-center gap-1.5 text-gold-300 font-bold">
-                    <i data-lucide="calendar" class="w-3.5 h-3.5 shrink-0"></i>
-                    <span>${escapeHtml(dateLabel)}</span>
-                  </div>
-                  ${sp.time ? `<div class="text-slate-300 pl-5">Reporting: ${escapeHtml(sp.time)}</div>` : ''}
-                </div>
-              </div>
-              <div class="mt-4 pt-3 border-t border-gold-400/15 flex items-center justify-between gap-2">
-                <button type="button" data-sport-terms="${escapeHtml(sp.id)}" class="sport-terms-btn text-[11px] font-bold text-gold-300 hover:text-white underline">
-                  Terms &amp; Rules
-                </button>
-                <div class="flex items-center gap-2">
-                  <span class="text-[10px] font-semibold text-slate-400">${count} reg</span>
-                  <button type="button" data-register-sport="${escapeHtml(sp.name)}" ${sp.open ? '' : 'disabled'}
-                          class="register-sport-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${sp.open ? 'bg-gold-500 hover:bg-gold-400 text-navy-950' : 'bg-navy-800 text-slate-500 cursor-not-allowed'}">
-                    ${sp.open ? 'Register' : 'Closed'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('.sport-terms-btn').forEach(btn => {
+      function bindSportActionButtons(container) {
+        container.querySelectorAll('.sport-terms-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const sp = state.sports.find(item => item.id === btn.getAttribute('data-sport-terms'));
             openTermsModal(sp || null);
           });
         });
-        renderIcons();
 
-        grid.querySelectorAll('.register-sport-btn').forEach(btn => {
+        container.querySelectorAll('.register-sport-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             if (!state.settings.registrationOpen) {
               openComingSoonModal();
@@ -1396,22 +1468,275 @@
         });
       }
 
+      function renderOlympicEventRow(sp) {
+        const sportKey = getSportKey(sp);
+        const count = getSportPlayerCount(sp);
+        const badgeClass = getCategoryBadgeStyle(sp.category);
+        const divTheme = getDivisionTheme(sp.division);
+        const dateLabel = formatEventDateRange(sp.startDate, sp.endDate);
+        const canRegister = isRegistrationEligible(sp);
+        return `
+          <div class="glass-card ${divTheme.border} rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition hover:border-gold-400/60">
+            <div class="flex items-start gap-4 min-w-0 flex-1">
+              <!-- Time / Session Column -->
+              <div class="w-24 sm:w-28 shrink-0 p-2.5 rounded-xl bg-navy-950/90 border border-gold-400/25 text-center">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-gold-400">Reporting</div>
+                <div class="text-xs sm:text-sm font-black text-white mt-0.5 truncate">${escapeHtml(sp.time || '9:00 AM')}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5 truncate">${escapeHtml(dateLabel)}</div>
+              </div>
+
+              <!-- Event Core Info -->
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase border ${badgeClass}">${escapeHtml(sp.category)}</span>
+                  ${canRegister ? `<span class="text-[11px] font-bold ${sp.open ? 'text-emerald-400' : 'text-slate-400'}">• ${sp.open ? 'Registration Open' : 'Closed'}</span><span class="text-[11px] text-slate-400">• ${count} registered</span>` : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
+                  <h4 class="text-lg sm:text-xl font-black text-white leading-tight">${escapeHtml(sp.name)}</h4>
+                  <span class="px-3 py-1 rounded-lg text-xs sm:text-sm font-black uppercase tracking-wide border shadow-sm ${divTheme.pill}">${escapeHtml(divTheme.label)}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300 mt-1.5">
+                  <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-crimson-400"></i> ${escapeHtml(state.settings.venueText)}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-end gap-2.5 pt-3 md:pt-0 border-t md:border-t-0 border-gold-400/15 shrink-0">
+              <button type="button" data-sport-terms="${escapeHtml(sp.id)}"
+                      class="sport-terms-btn px-3.5 py-2 rounded-xl bg-navy-950/90 hover:bg-navy-800 border border-gold-400/30 text-xs font-bold text-gold-300 transition flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>Terms &amp; Rules</span>
+              </button>
+              ${canRegister ? `
+              <button type="button" data-register-sport="${escapeHtml(sportKey)}" ${sp.open ? '' : 'disabled'}
+                      class="register-sport-btn px-4 py-2 rounded-xl text-xs font-black transition ${sp.open ? 'bg-gold-500 hover:bg-gold-400 text-navy-950' : 'bg-navy-800 text-slate-500 cursor-not-allowed'}">
+                ${sp.open ? 'Register Now' : 'Closed'}
+              </button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCategoryCard(sp) {
+        const sportKey = getSportKey(sp);
+        const count = getSportPlayerCount(sp);
+        const badgeClass = getCategoryBadgeStyle(sp.category);
+        const divTheme = getDivisionTheme(sp.division);
+        const dateLabel = formatEventDateRange(sp.startDate, sp.endDate);
+        const canRegister = isRegistrationEligible(sp);
+        return `
+          <div class="glass-card ${divTheme.border} rounded-2xl p-5 flex flex-col justify-between transition hover:-translate-y-0.5">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${badgeClass}">${escapeHtml(sp.category)}</span>
+                ${canRegister ? `<span class="text-[11px] font-bold ${sp.open ? 'text-emerald-400' : 'text-slate-400'}">${sp.open ? 'Open' : 'Closed'}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 mt-3">
+                <h4 class="text-lg font-black text-white leading-tight">${escapeHtml(sp.name)}</h4>
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-black uppercase tracking-wide border ${divTheme.pill}">${escapeHtml(divTheme.label)}</span>
+              </div>
+              <div class="mt-3 p-2.5 rounded-xl bg-navy-950/80 border border-gold-400/20 text-[11px] space-y-1">
+                <div class="flex items-center gap-1.5 text-gold-300 font-bold">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>${escapeHtml(dateLabel)}</span>
+                </div>
+                <div class="text-slate-300 pl-5">Reporting: ${escapeHtml(sp.time || '9:00 AM')}</div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gold-400/15 flex items-center justify-between gap-2">
+              <button type="button" data-sport-terms="${escapeHtml(sp.id)}" class="sport-terms-btn text-[11px] font-bold text-gold-300 hover:text-white underline">
+                Terms &amp; Rules
+              </button>
+              ${canRegister ? `
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-semibold text-slate-400">${count} reg</span>
+                <button type="button" data-register-sport="${escapeHtml(sportKey)}" ${sp.open ? '' : 'disabled'}
+                        class="register-sport-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ${sp.open ? 'bg-gold-500 hover:bg-gold-400 text-navy-950' : 'bg-navy-800 text-slate-500 cursor-not-allowed'}">
+                  ${sp.open ? 'Register' : 'Closed'}
+                </button>
+              </div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderSportsGrid() {
+        const grid = document.getElementById('sportsGrid');
+        const filterBar = document.getElementById('sportFilterBar');
+        const dayRibbonWrap = document.getElementById('dayRibbonWrap');
+        const dayRibbon = document.getElementById('dayRibbon');
+
+        const hasSports = state.sports.length > 0;
+        filterBar.classList.toggle('hidden', !hasSports);
+        const legend = document.getElementById('divisionColorLegend');
+        if (legend) legend.classList.toggle('hidden', !hasSports);
+
+        if (!hasSports) {
+          dayRibbonWrap.classList.add('hidden');
+          grid.innerHTML = `
+            <div class="glass-card rounded-2xl p-8 sm:p-10 text-center space-y-3">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/15 border border-gold-400/35 flex items-center justify-center text-gold-400">
+                <i data-lucide="trophy" class="w-7 h-7"></i>
+              </div>
+              <h3 class="text-lg sm:text-xl font-black text-white">Official Olympic Schedule Coming Soon</h3>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                No sports events have been published yet. Once added in the Admin Panel with event dates and rules, the Day-Wise Schedule and Category-Wise directory will appear here automatically.
+              </p>
+              <div class="pt-1">
+                <button type="button" id="emptyAddSportsAdminBtn" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/35 text-xs font-bold text-gold-300 transition">
+                  Admin: Add Sports Events
+                </button>
+              </div>
+            </div>
+          `;
+          const addBtn = document.getElementById('emptyAddSportsAdminBtn');
+          if (addBtn) addBtn.addEventListener('click', () => openAdminModal('sports'));
+          renderIcons();
+          return;
+        }
+
+        const q = publicEventSearchQuery.trim().toLowerCase();
+        const filtered = state.sports.filter(sp => {
+          const matchCat = activeSportFilter === 'All' || sp.category === activeSportFilter;
+          const matchQ = !q ||
+            sp.name.toLowerCase().includes(q) ||
+            (sp.division || '').toLowerCase().includes(q) ||
+            (sp.category || '').toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (activeEventViewMode === 'day') {
+          // Build chronological Day-Wise map across all matching sports
+          const dayMap = new Map();
+          filtered.forEach(sp => {
+            expandSportDates(sp).forEach(iso => {
+              if (!dayMap.has(iso)) dayMap.set(iso, []);
+              dayMap.get(iso).push(sp);
+            });
+          });
+
+          const sortedDays = Array.from(dayMap.keys()).sort((a, b) => {
+            if (a === 'TBA') return 1;
+            if (b === 'TBA') return -1;
+            return a.localeCompare(b);
+          });
+
+          if (activeSelectedDay !== 'All' && !dayMap.has(activeSelectedDay)) {
+            activeSelectedDay = 'All';
+          }
+
+          // Render Olympic Horizontal Day Ribbon
+          dayRibbonWrap.classList.toggle('hidden', sortedDays.length === 0);
+          if (sortedDays.length > 0) {
+            const allBtn = `
+              <button type="button" data-day-pick="All"
+                      class="day-pick-btn shrink-0 px-4 py-2.5 rounded-xl border text-left transition ${activeSelectedDay === 'All' ? 'bg-gradient-to-r from-crimson-600 to-gold-600 border-gold-300 text-white shadow-lg' : 'bg-navy-900 border-gold-400/20 text-slate-200 hover:border-gold-400/60'}">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider ${activeSelectedDay === 'All' ? 'text-gold-200' : 'text-gold-400'}">Full Games</div>
+                <div class="text-sm font-black">All Days (${filtered.length})</div>
+              </button>
+            `;
+            const dayBtns = sortedDays.map((iso, idx) => {
+              const meta = formatDayHeader(iso, idx + 1);
+              const active = activeSelectedDay === iso;
+              const cnt = dayMap.get(iso).length;
+              return `
+                <button type="button" data-day-pick="${escapeHtml(iso)}"
+                        class="day-pick-btn shrink-0 px-4 py-2.5 rounded-xl border text-left transition ${active ? 'bg-gold-500 border-gold-300 text-navy-950 shadow-lg' : 'bg-navy-900 border-gold-400/20 text-slate-200 hover:border-gold-400/60'}">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider ${active ? 'text-navy-900' : 'text-gold-400'}">${escapeHtml(meta.badge)} • ${escapeHtml(meta.weekday)}</div>
+                  <div class="text-sm font-black">${escapeHtml(meta.short)} <span class="text-xs font-bold opacity-80">(${cnt})</span></div>
+                </button>
+              `;
+            }).join('');
+            dayRibbon.innerHTML = allBtn + dayBtns;
+
+            dayRibbon.querySelectorAll('.day-pick-btn').forEach(btn => {
+              btn.addEventListener('click', () => {
+                activeSelectedDay = btn.getAttribute('data-day-pick');
+                renderSportsGrid();
+              });
+            });
+          }
+
+          if (filtered.length === 0) {
+            grid.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-300">No events match your current filter.</div>';
+            return;
+          }
+
+          const daysToShow = activeSelectedDay === 'All' ? sortedDays : [activeSelectedDay];
+          grid.innerHTML = daysToShow.map(iso => {
+            const idx = sortedDays.indexOf(iso) + 1;
+            const meta = formatDayHeader(iso, idx);
+            const items = dayMap.get(iso) || [];
+            return `
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-gold-400/25">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-lg bg-crimson-600 text-white text-xs font-black tracking-wider uppercase">${escapeHtml(meta.badge)}</span>
+                    <h3 class="text-base sm:text-lg font-black text-white">${escapeHtml(meta.title)}</h3>
+                  </div>
+                  <span class="text-xs font-bold text-gold-300">${items.length} ${items.length === 1 ? 'Event' : 'Events'} Scheduled</span>
+                </div>
+                <div class="space-y-3">
+                  ${items.map(renderOlympicEventRow).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          // Category-Wise Grouped View
+          dayRibbonWrap.classList.add('hidden');
+          if (filtered.length === 0) {
+            grid.innerHTML = '<div class="glass-card rounded-2xl p-6 text-center text-sm text-slate-300">No sports match your current filter.</div>';
+            return;
+          }
+
+          const categoriesOrder = ['Track & Road', 'Field Events', 'Team Sports'];
+          const extraCats = Array.from(new Set(filtered.map(s => s.category))).filter(c => !categoriesOrder.includes(c));
+          const allCats = categoriesOrder.concat(extraCats).filter(c => filtered.some(s => s.category === c));
+
+          grid.innerHTML = allCats.map(cat => {
+            const items = filtered.filter(s => s.category === cat);
+            return `
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-gold-400/25">
+                  <h3 class="text-base sm:text-lg font-black gold-gradient-text uppercase tracking-wide">${escapeHtml(cat)}</h3>
+                  <span class="text-xs font-bold text-slate-300">${items.length} ${items.length === 1 ? 'Sport' : 'Sports'}</span>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  ${items.map(renderCategoryCard).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        bindSportActionButtons(grid);
+        renderIcons();
+      }
+
       function renderRegistrationSports() {
         const container = document.getElementById('regSportsCheckboxes');
-        if (state.sports.length === 0) {
-          container.innerHTML = '<div class="col-span-full p-3.5 rounded-xl bg-navy-950/80 border border-gold-400/25 text-xs text-slate-300">No sports categories added yet. Admin can add sports in <strong>Admin → Manage Sports</strong>.</div>';
+        const eligibleSports = state.sports.filter(isRegistrationEligible);
+        if (eligibleSports.length === 0) {
+          container.innerHTML = '<div class="col-span-full p-3.5 rounded-xl bg-navy-950/80 border border-gold-400/25 text-xs text-slate-300">No Athletics or Marathon events added yet. Admin can add them in <strong>Admin → Manage Sports</strong>.</div>';
           return;
         }
         const currentlyChecked = new Set(Array.from(container.querySelectorAll('input:checked')).map(i => i.value));
-        container.innerHTML = state.sports.map(sp => {
-          const checked = currentlyChecked.has(sp.name) ? 'checked' : '';
+        container.innerHTML = eligibleSports.map(sp => {
+          const sportKey = getSportKey(sp);
+          const divTheme = getDivisionTheme(sp.division);
+          const checked = currentlyChecked.has(sportKey) ? 'checked' : '';
           const disabled = sp.open ? '' : 'disabled';
           return `
-            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/90 border border-slate-700/80 hover:border-gold-400/60 cursor-pointer transition ${sp.open ? '' : 'opacity-45 cursor-not-allowed'}">
-              <input type="checkbox" name="regSports" value="${escapeHtml(sp.name)}" ${checked} ${disabled} class="w-4 h-4 accent-amber-500 rounded shrink-0" />
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-white truncate">${escapeHtml(sp.name)}</div>
-                <div class="text-[10px] text-slate-400 truncate">${escapeHtml(sp.category)}</div>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-navy-950/90 border border-slate-700/80 ${divTheme.border} hover:border-gold-400/60 cursor-pointer transition ${sp.open ? '' : 'opacity-45 cursor-not-allowed'}">
+              <input type="checkbox" name="regSports" value="${escapeHtml(sportKey)}" ${checked} ${disabled} class="w-4 h-4 accent-amber-500 rounded shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-black text-white">${escapeHtml(sp.name)}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase border ${divTheme.pill}">${escapeHtml(divTheme.label)}</span>
+                </div>
+                <div class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(formatEventDateRange(sp.startDate, sp.endDate))} • ${escapeHtml(sp.time || '9:00 AM')}</div>
               </div>
             </label>
           `;
@@ -1559,9 +1884,13 @@
           return `
           <div class="p-3.5 rounded-xl bg-navy-950/80 border border-slate-800 flex flex-wrap items-center justify-between gap-3">
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-bold text-white">${escapeHtml(sp.name)} <span class="text-[11px] font-normal text-gold-300">(${escapeHtml(sp.category)})</span></div>
-              <div class="text-xs text-slate-300 mt-0.5">
-                <span class="text-gold-400 font-semibold">${escapeHtml(dateLabel)}</span>${sp.time ? ' • ' + escapeHtml(sp.time) : ''} • ${escapeHtml(sp.division || 'Open')} • ${getSportPlayerCount(sp.name)} players
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-black text-white">${escapeHtml(sp.name)}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase border ${getDivisionTheme(sp.division).pill}">${escapeHtml(sp.division || 'Open')}</span>
+                <span class="text-[11px] text-gold-300">(${escapeHtml(sp.category)})</span>
+              </div>
+              <div class="text-xs text-slate-300 mt-1">
+                <span class="text-gold-400 font-semibold">${escapeHtml(dateLabel)}</span> • ${escapeHtml(sp.time || '9:00 AM')} • ${getSportPlayerCount(sp)} players
               </div>
               ${sp.terms ? `<div class="text-[11px] text-slate-400 mt-1 truncate">Rules: ${escapeHtml(sp.terms)}</div>` : ''}
             </div>
@@ -1586,7 +1915,7 @@
             document.getElementById('newSportDivision').value = sp.division || '';
             document.getElementById('newSportStartDate').value = sp.startDate || '';
             document.getElementById('newSportEndDate').value = sp.endDate || '';
-            document.getElementById('newSportTime').value = sp.time || '';
+            document.getElementById('newSportTime').value = sp.time || '9:00 AM';
             document.getElementById('newSportTerms').value = sp.terms || '';
             document.getElementById('sportFormHeading').textContent = 'Edit Sports Event: ' + sp.name;
             document.getElementById('saveSportSubmitBtn').textContent = 'Update Sport Event';
@@ -1625,7 +1954,10 @@
         const sel = document.getElementById('adminPlayerSportFilter');
         const prev = sel.value || 'All';
         sel.innerHTML = '<option value="All">All Sports</option>' +
-          state.sports.map(sp => `<option value="${escapeHtml(sp.name)}">${escapeHtml(sp.name)}</option>`).join('');
+          state.sports.map(sp => {
+            const k = getSportKey(sp);
+            return `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`;
+          }).join('');
         sel.value = prev;
       }
 
@@ -1798,6 +2130,23 @@
             scrollToSection(target);
           }
         });
+      });
+
+      document.querySelectorAll('.view-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeEventViewMode = btn.getAttribute('data-view-mode');
+          document.querySelectorAll('.view-mode-btn').forEach(b => {
+            const isActive = b.getAttribute('data-view-mode') === activeEventViewMode;
+            b.className = 'view-mode-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition ' +
+              (isActive ? 'bg-gold-500 text-navy-950' : 'text-slate-200 hover:text-white');
+          });
+          renderSportsGrid();
+        });
+      });
+
+      document.getElementById('publicEventSearch').addEventListener('input', (e) => {
+        publicEventSearchQuery = e.target.value || '';
+        renderSportsGrid();
       });
 
       document.querySelectorAll('.sport-filter-btn').forEach(btn => {
@@ -2031,6 +2380,7 @@
 
       function resetSportForm() {
         document.getElementById('addSportForm').reset();
+        document.getElementById('newSportTime').value = '9:00 AM';
         document.getElementById('editSportId').value = '';
         document.getElementById('sportFormHeading').textContent = 'Add New Sports Event';
         document.getElementById('saveSportSubmitBtn').textContent = 'Add Sport Event';
@@ -2038,6 +2388,12 @@
       }
 
       document.getElementById('cancelEditSportBtn').addEventListener('click', resetSportForm);
+
+      document.querySelectorAll('.div-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('newSportDivision').value = btn.getAttribute('data-div-preset');
+        });
+      });
 
       ['newSportStartDate', 'newSportEndDate'].forEach(id => {
         const inp = document.getElementById(id);
@@ -2057,7 +2413,7 @@
         const division = document.getElementById('newSportDivision').value.trim() || 'Open Category';
         const startDate = document.getElementById('newSportStartDate').value;
         const endDate = document.getElementById('newSportEndDate').value;
-        const time = document.getElementById('newSportTime').value.trim();
+        const time = document.getElementById('newSportTime').value.trim() || '9:00 AM';
         const terms = document.getElementById('newSportTerms').value.trim();
         if (!name || !startDate) {
           showToast('Please enter Sport Name and Start Date');
