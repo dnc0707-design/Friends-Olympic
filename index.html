@@ -8,6 +8,8 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -170,6 +172,27 @@
         <p id="heroSubtitle" class="text-sm sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
           The grand multi-sport championship celebrating athletic spirit, unity, and grassroots talent at Ramchandrapur, Anandamela Math.
         </p>
+
+        <!-- Highlighted Registration & Inquiry Contact Strip -->
+        <div class="pt-1">
+          <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-gradient-to-r from-crimson-700/35 via-navy-900 to-gold-600/25 border border-gold-400/50 shadow-lg">
+            <div class="flex items-center gap-2 text-xs sm:text-sm">
+              <span class="p-1.5 rounded-lg bg-gold-500 text-navy-950 shrink-0"><i data-lucide="phone-call" class="w-4 h-4"></i></span>
+              <div>
+                <span class="text-[10px] uppercase tracking-wider font-extrabold text-gold-300 block leading-none">Player / Team Registration &amp; Inquiry</span>
+                <span class="font-black text-white text-sm sm:text-base"><span id="heroContactName">Mr. Bidesh Gorai</span> — <span id="heroContactPhone" class="text-gold-300">9749184868</span></span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <a id="heroCallLink" href="tel:9749184868" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black transition inline-flex items-center gap-1">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i> Call
+              </a>
+              <a id="heroWaLink" href="https://wa.me/919749184868" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black transition inline-flex items-center gap-1">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -530,6 +553,10 @@
               <div class="text-[11px] uppercase font-bold text-gold-400">Venue Ground</div>
               <div id="scheduleVenueText" class="font-bold text-white mt-0.5">Ramchandrapur, Anandamela Math</div>
             </div>
+            <div class="p-3.5 rounded-xl bg-gradient-to-r from-crimson-700/20 to-gold-600/15 border border-gold-400/40">
+              <div class="text-[11px] uppercase font-bold text-gold-400">Player / Team Registration &amp; Inquiry</div>
+              <div class="font-black text-white mt-0.5 text-base"><span id="scheduleContactName">Mr. Bidesh Gorai</span> • <a id="scheduleContactPhoneLink" href="tel:9749184868" class="text-gold-300 underline">9749184868</a></div>
+            </div>
             <div class="p-3.5 rounded-xl bg-navy-950/80 border border-slate-700/70">
               <div class="text-[11px] uppercase font-bold text-gold-400">Reporting &amp; Verification</div>
               <div class="text-slate-300 text-xs mt-1 leading-relaxed">
@@ -675,6 +702,7 @@
       <div class="p-3 rounded-xl bg-navy-950/80 border border-gold-400/20 text-xs text-slate-300 space-y-1">
         <div><span class="text-gold-400 font-bold">Venue:</span> <span id="comingSoonVenue">Ramchandrapur, Anandamela Math</span></div>
         <div><span class="text-gold-400 font-bold">Dates:</span> <span id="comingSoonDates">Dates to be announced soon</span></div>
+        <div><span class="text-gold-400 font-bold">Inquiry Helpline:</span> <strong id="comingSoonContact" class="text-white">Mr. Bidesh Gorai — 9749184868</strong></div>
       </div>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
         <button type="button" id="closeComingSoonBtn" class="w-full sm:w-auto championship-btn px-6 py-2.5 rounded-xl text-sm font-black text-white">OK, Got It</button>
@@ -771,6 +799,7 @@
           <button type="button" data-admin-tab="settings" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-gold-500 text-navy-950">Dates &amp; Site Wording</button>
           <button type="button" data-admin-tab="sports" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white">Manage Sports</button>
           <button type="button" data-admin-tab="players" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white">Registered Players (<span id="adminPlayerCountBadge">0</span>)</button>
+          <button type="button" data-admin-tab="exports" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-navy-800 text-gold-300 hover:text-white">Downloads, Posters &amp; Cards</button>
           <button type="button" data-admin-tab="notices" class="admin-tab-btn px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-navy-800 text-slate-300 hover:text-white">Notices &amp; PIN</button>
         </div>
 
@@ -807,6 +836,14 @@
               <div>
                 <label for="setRegBtnLabel" class="block text-xs font-bold uppercase text-slate-300 mb-1">Registration Button Wording</label>
                 <input id="setRegBtnLabel" type="text" required class="w-full px-3.5 py-2.5 rounded-lg bg-navy-950 border border-slate-700 text-sm text-white" />
+              </div>
+              <div>
+                <label for="setContactName" class="block text-xs font-bold uppercase text-gold-300 mb-1">Registration Inquiry Contact Name</label>
+                <input id="setContactName" type="text" required class="w-full px-3.5 py-2.5 rounded-lg bg-navy-950 border border-gold-400/40 text-sm text-white" />
+              </div>
+              <div>
+                <label for="setContactPhone" class="block text-xs font-bold uppercase text-gold-300 mb-1">Contact Mobile Number</label>
+                <input id="setContactPhone" type="tel" required class="w-full px-3.5 py-2.5 rounded-lg bg-navy-950 border border-gold-400/40 text-sm text-white" />
               </div>
               <div class="sm:col-span-2">
                 <label for="setOrgBadge" class="block text-xs font-bold uppercase text-slate-300 mb-1">Organizer &amp; Association Line</label>
@@ -930,10 +967,16 @@
                   <option value="All">All Sports</option>
                 </select>
               </div>
-              <button type="button" id="exportCsvBtn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white flex items-center gap-1.5">
-                <i data-lucide="download" class="w-4 h-4"></i>
-                <span>Export CSV</span>
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="exportXlsxQuickBtn" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                  <span>Excel (.xlsx)</span>
+                </button>
+                <button type="button" id="exportCsvBtn" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 border border-gold-400/30 text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>CSV</span>
+                </button>
+              </div>
             </div>
 
             <div class="overflow-x-auto rounded-xl border border-slate-800">
@@ -950,6 +993,110 @@
                 </thead>
                 <tbody id="adminPlayersTableBody" class="divide-y divide-slate-800 bg-navy-900/50"></tbody>
               </table>
+            </div>
+          </div>
+
+          <!-- TAB 5: Downloads, Posters, Excel & Player ID Cards -->
+          <div id="adminTab-exports" class="admin-panel hidden space-y-6">
+            <!-- Section A: Event Schedule PDF & FB/Insta JPG Poster Studio -->
+            <div class="p-4 sm:p-5 rounded-xl bg-navy-950/90 border border-gold-400/35 space-y-4">
+              <div>
+                <h3 class="text-sm font-black uppercase tracking-wider text-gold-300 flex items-center gap-2">
+                  <i data-lucide="image" class="w-4 h-4"></i> 1. Events Poster (FB / Instagram JPG) &amp; Official Schedule PDF
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Generate ready-to-share posters or printable A4 PDFs filtered by Full Schedule, Day-Wise, Category-Wise, or Division-Wise.</p>
+              </div>
+
+              <div class="grid sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-4">
+                  <label for="expScopeType" class="block text-[11px] font-bold uppercase text-gold-300 mb-1">Filter Type</label>
+                  <select id="expScopeType" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-xs sm:text-sm text-white">
+                    <option value="full">Full Schedule (All Events)</option>
+                    <option value="day">Day-Wise</option>
+                    <option value="category">Category-Wise</option>
+                    <option value="division">Division-Wise</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-4">
+                  <label for="expScopeValue" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Select Specific Value</label>
+                  <select id="expScopeValue" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-xs sm:text-sm text-white">
+                    <option value="All">All Events</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-4">
+                  <label for="expPosterFormat" class="block text-[11px] font-bold uppercase text-slate-300 mb-1">JPG Poster Size (FB / Insta)</label>
+                  <select id="expPosterFormat" class="w-full px-3 py-2 rounded-lg bg-navy-900 border border-slate-700 text-xs sm:text-sm text-white">
+                    <option value="fullhd">FB Full Detailed Poster (All Events + T&amp;C)</option>
+                    <option value="square">FB / Insta Post (1080px, Auto-Fit All)</option>
+                    <option value="story">Insta Story / WhatsApp (1080×1920+, Auto-Fit)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="button" id="previewPosterBtn" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/40 text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                  <i data-lucide="eye" class="w-4 h-4"></i> Refresh Poster Preview
+                </button>
+                <button type="button" id="downloadPosterJpgBtn" class="championship-btn px-4 py-2.5 rounded-xl text-xs font-black text-white flex items-center gap-1.5">
+                  <i data-lucide="image-down" class="w-4 h-4"></i> Download JPG Poster (FB/Insta)
+                </button>
+                <button type="button" id="downloadSchedulePdfBtn" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black flex items-center gap-1.5">
+                  <i data-lucide="file-down" class="w-4 h-4"></i> Download Official PDF
+                </button>
+              </div>
+
+              <div class="pt-2">
+                <div class="text-[11px] font-bold uppercase text-slate-400 mb-2">Live Poster Preview</div>
+                <div class="rounded-xl bg-navy-900 border border-slate-800 p-3 flex justify-center overflow-y-auto max-h-[520px]">
+                  <canvas id="posterPreviewCanvas" class="max-w-full h-auto rounded-lg shadow-xl border border-gold-400/30"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section B: Official Excel (.xlsx) & Ground Register Downloads -->
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="p-4 sm:p-5 rounded-xl bg-navy-950/90 border border-emerald-500/35 space-y-3">
+                <h3 class="text-sm font-black uppercase tracking-wider text-emerald-300 flex items-center gap-2">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> 2. Official Excel Workbook (.xlsx)
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Downloads a 3-sheet official Excel workbook containing <strong>Registered Players</strong> (with Reg No.), <strong>Events Schedule</strong>, and <strong>Division Summary</strong>.</p>
+                <button type="button" id="downloadOfficialExcelBtn" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-black flex items-center justify-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4"></i> Download Official Excel (.xlsx)
+                </button>
+              </div>
+
+              <div class="p-4 sm:p-5 rounded-xl bg-navy-950/90 border border-gold-400/35 space-y-3">
+                <h3 class="text-sm font-black uppercase tracking-wider text-gold-300 flex items-center gap-2">
+                  <i data-lucide="id-card" class="w-4 h-4"></i> 3. Player Reg. No. Sheet &amp; Athlete Cards
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed">Download the official Registration Number check-in sheet (PDF) or bulk printable Athlete ID Cards (4 per A4 page).</p>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="downloadRegNoSheetPdfBtn" class="py-2.5 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/40 text-gold-300 text-xs font-bold">
+                    Reg. No. Sheet (PDF)
+                  </button>
+                  <button type="button" id="downloadAllCardsPdfBtn" class="py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
+                    All Player Cards (PDF)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section C: Individual Player ID Card Generator -->
+            <div class="p-4 sm:p-5 rounded-xl bg-navy-950/90 border border-slate-700 space-y-3">
+              <h3 class="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
+                <i data-lucide="badge-check" class="w-4 h-4 text-gold-400"></i> 4. Single Player Registration Card (JPG / PDF)
+              </h3>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <select id="expPlayerSelect" class="flex-1 min-w-[220px] px-3 py-2.5 rounded-lg bg-navy-900 border border-slate-700 text-xs sm:text-sm text-white">
+                  <option value="">Select Registered Player...</option>
+                </select>
+                <button type="button" id="downloadSingleCardJpgBtn" class="px-4 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-500 text-white text-xs font-black">
+                  Download Card (JPG)
+                </button>
+                <button type="button" id="downloadSingleCardPdfBtn" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-black">
+                  Download Card (PDF)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -999,6 +1146,8 @@
           orgBadge: 'Organised by Netaji Eye Hospital • In Association with FRIENDS & NDC Foundation',
           heroSubtitle: 'The grand multi-sport championship celebrating athletic spirit, unity, and grassroots talent at Ramchandrapur, Anandamela Math.',
           regBtnLabel: 'For Player Registration — Click Here',
+          contactName: 'Mr. Bidesh Gorai',
+          contactPhone: '9749184868',
           registrationOpen: false,
           regComingSoonText: 'Player registration will open soon. Stay tuned for the official start announcement from the FRIENDS Olympic Committee!',
           tickerExtra: 'Free Eye Checkup Camp by Netaji Eye Hospital at the venue • Sports & Registration Updates via Admin',
@@ -1235,6 +1384,20 @@
         document.getElementById('scheduleVenueText').textContent = s.venueText;
         document.getElementById('heroBgImg').src = s.heroImage || DEFAULT_HERO_IMG;
 
+        const cName = s.contactName || 'Mr. Bidesh Gorai';
+        const cPhone = s.contactPhone || '9749184868';
+        const cleanPhone = cPhone.replace(/\D/g, '');
+        const waPhone = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+        document.getElementById('heroContactName').textContent = cName;
+        document.getElementById('heroContactPhone').textContent = cPhone;
+        document.getElementById('heroCallLink').href = 'tel:' + cleanPhone;
+        document.getElementById('heroWaLink').href = 'https://wa.me/' + waPhone;
+        document.getElementById('scheduleContactName').textContent = cName;
+        const schLink = document.getElementById('scheduleContactPhoneLink');
+        schLink.textContent = cPhone;
+        schLink.href = 'tel:' + cleanPhone;
+        document.getElementById('comingSoonContact').textContent = cName + ' — ' + cPhone;
+
         const isRegOpen = Boolean(s.registrationOpen);
         const comingSoonMsg = s.regComingSoonText || DEFAULT_STATE.settings.regComingSoonText;
 
@@ -1281,6 +1444,7 @@
           'FRIENDS OLYMPIC 2027',
           'Venue: ' + s.venueText,
           'Dates: ' + s.datesText,
+          'Registration & Inquiry: ' + (s.contactName || 'Mr. Bidesh Gorai') + ' (' + (s.contactPhone || '9749184868') + ')',
           isRegOpen ? 'Player Registration is NOW OPEN!' : 'Player Registration: Coming Soon',
           s.tickerExtra || ''
         ].filter(Boolean);
@@ -1889,6 +2053,8 @@
         document.getElementById('setDatesText').value = s.datesText;
         document.getElementById('setVenueText').value = s.venueText;
         document.getElementById('setRegBtnLabel').value = s.regBtnLabel;
+        document.getElementById('setContactName').value = s.contactName || 'Mr. Bidesh Gorai';
+        document.getElementById('setContactPhone').value = s.contactPhone || '9749184868';
         document.getElementById('setOrgBadge').value = s.orgBadge;
         document.getElementById('setHeroSubtitle').value = s.heroSubtitle;
         document.getElementById('setComingSoonText').value = s.regComingSoonText || '';
@@ -1899,6 +2065,7 @@
         renderAdminPlayerSportFilter();
         renderAdminPlayersTable();
         renderAdminNoticesList();
+        populateExportControls();
       }
 
       function renderAdminSportsList() {
@@ -2040,6 +2207,7 @@
               </td>
               <td class="px-3 py-3 text-right whitespace-nowrap space-x-1">
                 <button type="button" data-view-slip="${escapeHtml(p.id)}" class="view-slip-btn px-2 py-1 rounded bg-navy-800 hover:bg-navy-700 text-gold-300 font-bold">Slip</button>
+                <button type="button" data-card-jpg="${escapeHtml(p.id)}" class="card-jpg-btn px-2 py-1 rounded bg-sky-600/25 hover:bg-sky-600 text-sky-200 font-bold">Card</button>
                 <button type="button" data-verify-player="${escapeHtml(p.id)}" class="verify-player-btn px-2 py-1 rounded bg-emerald-600/25 hover:bg-emerald-600 text-emerald-200 font-bold">Verify</button>
                 <button type="button" data-del-player="${escapeHtml(p.id)}" class="del-player-btn px-2 py-1 rounded bg-crimson-700/30 hover:bg-crimson-600 text-red-200 font-bold">Del</button>
               </td>
@@ -2051,6 +2219,12 @@
           btn.addEventListener('click', () => {
             const p = state.players.find(item => item.id === btn.getAttribute('data-view-slip'));
             if (p) openSlipModal(p);
+          });
+        });
+        tbody.querySelectorAll('.card-jpg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = state.players.find(item => item.id === btn.getAttribute('data-card-jpg'));
+            if (p) downloadPlayerCardJpg(p);
           });
         });
         tbody.querySelectorAll('.verify-player-btn').forEach(btn => {
@@ -2398,6 +2572,8 @@
         state.settings.datesText = document.getElementById('setDatesText').value.trim() || 'Dates to be announced soon';
         state.settings.venueText = document.getElementById('setVenueText').value.trim() || 'Ramchandrapur, Anandamela Math';
         state.settings.regBtnLabel = document.getElementById('setRegBtnLabel').value.trim() || 'For Player Registration — Click Here';
+        state.settings.contactName = document.getElementById('setContactName').value.trim() || 'Mr. Bidesh Gorai';
+        state.settings.contactPhone = document.getElementById('setContactPhone').value.trim() || '9749184868';
         state.settings.orgBadge = document.getElementById('setOrgBadge').value.trim();
         state.settings.heroSubtitle = document.getElementById('setHeroSubtitle').value.trim();
         state.settings.regComingSoonText = document.getElementById('setComingSoonText').value.trim() || DEFAULT_STATE.settings.regComingSoonText;
@@ -2577,6 +2753,904 @@
         saveState();
         e.target.reset();
         showToast('Admin PIN updated');
+      });
+
+
+      /* ================= ADMIN EXPORT, POSTER & CARD STUDIO ================= */
+      let cachedOfficialLogo = null;
+      let logoLoadAttempted = false;
+
+      function loadOfficialLogo(cb) {
+        if (cachedOfficialLogo) { cb(cachedOfficialLogo); return; }
+        if (logoLoadAttempted) { cb(null); return; }
+        logoLoadAttempted = true;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          cachedOfficialLogo = img;
+          cb(img);
+        };
+        img.onerror = () => cb(null);
+        img.src = DEFAULT_CREST_IMG;
+      }
+
+      function getLogoDataUrl(logoImg) {
+        if (!logoImg) return null;
+        try {
+          const c = document.createElement('canvas');
+          c.width = 240;
+          c.height = 240;
+          const x = c.getContext('2d');
+          x.drawImage(logoImg, 0, 0, 240, 240);
+          return c.toDataURL('image/png');
+        } catch (e) {
+          return null;
+        }
+      }
+      const ALL_OFFICIAL_DIVISIONS = [
+        'Under-11 Boys',
+        'Under-11 Girls',
+        '11–18 Years Boys',
+        '11–18 Years Girls',
+        'Above 18 Years Boys',
+        'Open',
+        'SANTURI GP WISE (6 Teams)',
+        'Open Cricket Tournament'
+      ];
+
+      function getDivisionHexColor(division, sportName) {
+        if (isOpenKnockoutCricket(division, sportName)) return '#2dd4bf';
+        const d = String(division || '').toLowerCase();
+        if (/team|santuri|gp\s*wise|6\s*team/.test(d)) return '#ef4444';
+        if (/above\s*18|18\+|over\s*18/.test(d)) return '#c084fc';
+        if (/11\s*[–—-]\s*18|11\s*to\s*18/.test(d)) return /girl|women|female/.test(d) ? '#fb7185' : '#34d399';
+        if (/under\s*-?\s*11|u-?11/.test(d)) return /girl|women|female/.test(d) ? '#f472b6' : '#38bdf8';
+        return '#fbbf24';
+      }
+
+      function getAllSortedDays() {
+        const set = new Set();
+        state.sports.forEach(sp => expandSportDates(sp).forEach(d => set.add(d)));
+        return Array.from(set).sort((a, b) => (a === 'TBA' ? 1 : b === 'TBA' ? -1 : a.localeCompare(b)));
+      }
+
+      function populateExportControls() {
+        const typeEl = document.getElementById('expScopeType');
+        const valEl = document.getElementById('expScopeValue');
+        if (!typeEl || !valEl) return;
+
+        const type = typeEl.value || 'full';
+        let opts = [];
+        if (type === 'full') {
+          opts = [{ value: 'All', label: 'All Events (' + state.sports.length + ')' }];
+        } else if (type === 'day') {
+          const days = getAllSortedDays();
+          opts = [{ value: 'All', label: 'All Days' }].concat(days.map((iso, i) => {
+            const m = formatDayHeader(iso, i + 1);
+            return { value: iso, label: m.badge + ' — ' + m.short };
+          }));
+        } else if (type === 'category') {
+          opts = [
+            { value: 'Track & Field', label: 'Track & Field' },
+            { value: 'Team Sports', label: 'Team Sports' }
+          ];
+        } else if (type === 'division') {
+          opts = ALL_OFFICIAL_DIVISIONS.map(d => ({ value: d, label: d }));
+        }
+        valEl.innerHTML = opts.map(o => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
+
+        const pSel = document.getElementById('expPlayerSelect');
+        if (pSel) {
+          pSel.innerHTML = '<option value="">Select Registered Player (' + state.players.length + ')...</option>' +
+            state.players.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.id)} — ${escapeHtml(p.name)} (${escapeHtml(p.mobile)})</option>`).join('');
+        }
+        renderPosterCanvas(document.getElementById('posterPreviewCanvas'));
+      }
+
+      function getFilteredExportEvents() {
+        const type = document.getElementById('expScopeType').value || 'full';
+        const val = document.getElementById('expScopeValue').value || 'All';
+        let subtitle = 'FULL OFFICIAL SCHEDULE';
+        let list = state.sports.slice();
+
+        if (type === 'day' && val !== 'All') {
+          const days = getAllSortedDays();
+          const idx = days.indexOf(val) + 1;
+          const m = formatDayHeader(val, idx > 0 ? idx : 1);
+          subtitle = m.badge + ' SCHEDULE — ' + m.title.toUpperCase();
+          list = state.sports.filter(sp => expandSportDates(sp).includes(val));
+        } else if (type === 'day') {
+          subtitle = 'DAY-WISE FULL SCHEDULE';
+        } else if (type === 'category') {
+          subtitle = 'CATEGORY: ' + val.toUpperCase();
+          list = state.sports.filter(sp => normalizeCategory(sp.category) === val);
+        } else if (type === 'division') {
+          subtitle = 'DIVISION: ' + val.toUpperCase();
+          list = state.sports.filter(sp => matchesDivisionFilter(sp, val));
+        }
+
+        list.sort((a, b) => (a.startDate || '9999').localeCompare(b.startDate || '9999'));
+        return { subtitle, list, type, val };
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function renderPosterCanvas(canvas, onDone) {
+        if (!canvas) { if (onDone) onDone(); return; }
+        loadOfficialLogo((logoImg) => {
+          drawPosterWithLogo(canvas, logoImg);
+          if (onDone) onDone();
+        });
+      }
+
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const rawParagraphs = String(text || '').split(/\r?\n/);
+        const lines = [];
+        rawParagraphs.forEach(para => {
+          const trimmed = para.trim();
+          if (!trimmed) return;
+          const words = trimmed.split(/\s+/);
+          let current = '';
+          words.forEach(word => {
+            const test = current ? current + ' ' + word : word;
+            if (ctx.measureText(test).width > maxWidth && current) {
+              lines.push(current);
+              current = word;
+            } else {
+              current = test;
+            }
+          });
+          if (current) lines.push(current);
+        });
+        return lines;
+      }
+
+      function drawPosterWithLogo(canvas, logoImg) {
+        const format = (document.getElementById('expPosterFormat') && document.getElementById('expPosterFormat').value) || 'fullhd';
+        const W = format === 'fullhd' ? 1200 : 1080;
+        const minH = format === 'story' ? 1920 : 1080;
+        const padX = 52;
+        const innerW = W - padX * 2;
+
+        // Pre-measure pass using a scratch context
+        const mCanvas = document.createElement('canvas');
+        const mCtx = mCanvas.getContext('2d');
+        const { subtitle, list } = getFilteredExportEvents();
+
+        // Measure Header
+        const textCenterX = logoImg ? (W / 2 + 78) : W / 2;
+        const orgMaxW = logoImg ? (innerW - 190) : (innerW - 40);
+        mCtx.font = '700 20px Inter, Arial, sans-serif';
+        const orgLines = wrapCanvasText(mCtx, 'ORGANISED BY NETAJI EYE HOSPITAL • IN ASSOCIATION WITH FRIENDS & NDC FOUNDATION', orgMaxW);
+        const headerBottomY = Math.max(222, 66 + orgLines.length * 26 + 116);
+
+        mCtx.font = '900 24px Inter, Arial, sans-serif';
+        const subtitleLines = wrapCanvasText(mCtx, subtitle, innerW - 72);
+        const subtitleH = Math.max(54, subtitleLines.length * 30 + 24);
+        const eventsStartY = headerBottomY + 18 + subtitleH + 24;
+
+        // Measure EVERY event card in FULL (zero truncation, includes event-specific rules)
+        const cardLayouts = [];
+        let cursorY = eventsStartY;
+        const cardGap = 14;
+        const cardPadX = 28;
+        const cardContentW = innerW - cardPadX * 2 - 14;
+
+        if (list.length === 0) {
+          cursorY += 120;
+        } else {
+          list.forEach(sp => {
+            mCtx.font = '900 26px Inter, Arial, sans-serif';
+            const nameLines = wrapCanvasText(mCtx, sp.name, cardContentW - 220);
+            mCtx.font = '800 18px Inter, Arial, sans-serif';
+            const divText = (sp.division || 'Open').toUpperCase();
+            const divPillW = Math.min(cardContentW, mCtx.measureText(divText).width + 28);
+            const divLines = wrapCanvasText(mCtx, divText, cardContentW - 28);
+            const divPillH = divLines.length * 24 + 10;
+
+            mCtx.font = '700 19px Inter, Arial, sans-serif';
+            const metaLine = normalizeCategory(sp.category) + '  •  Date: ' + formatEventDateRange(sp.startDate, sp.endDate) + '  •  Reporting: ' + (sp.time || '9:00 AM');
+            const metaLines = wrapCanvasText(mCtx, metaLine, cardContentW);
+
+            let ruleLines = [];
+            if (sp.terms && sp.terms.trim()) {
+              mCtx.font = '500 17px Inter, Arial, sans-serif';
+              ruleLines = wrapCanvasText(mCtx, 'Rules: ' + sp.terms.trim(), cardContentW - 14);
+            }
+
+            const cardH = 18 + (nameLines.length * 32) + 8 + divPillH + 10 + (metaLines.length * 25) + (ruleLines.length ? (12 + ruleLines.length * 23 + 8) : 14);
+            cardLayouts.push({ sp, y: cursorY, h: cardH, nameLines, divLines, divPillW, divPillH, metaLines, ruleLines });
+            cursorY += cardH + cardGap;
+          });
+        }
+
+        // Measure FULL General Terms & Conditions section
+        const termsTopY = cursorY + 20;
+        const termsPadX = 28;
+        const termsTextW = innerW - termsPadX * 2 - 12;
+        mCtx.font = '500 18px Inter, Arial, sans-serif';
+        const wrappedTerms = state.generalTerms.map((t, i) => wrapCanvasText(mCtx, (i + 1) + '. ' + t, termsTextW));
+        const totalTermLineCount = wrappedTerms.reduce((acc, lines) => acc + lines.length, 0);
+        const termsH = state.generalTerms.length
+          ? (62 + totalTermLineCount * 25 + state.generalTerms.length * 8 + 18)
+          : 0;
+
+        const footerTopY = termsTopY + termsH + (termsH ? 24 : 0);
+        const footerH = 112;
+        const H = Math.max(minH, footerTopY + footerH + 44);
+
+        // Set real canvas dimensions (auto-height fits 100% of events + T&C!)
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background Gradient (Deep Navy)
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#040914');
+        bg.addColorStop(0.5, '#0b1836');
+        bg.addColorStop(1, '#040914');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top Gold-Crimson Accent Ribbon
+        const topBar = ctx.createLinearGradient(0, 0, W, 0);
+        topBar.addColorStop(0, '#b91c1c');
+        topBar.addColorStop(0.5, '#dc2626');
+        topBar.addColorStop(1, '#d97706');
+        ctx.fillStyle = topBar;
+        ctx.fillRect(0, 0, W, 18);
+
+        // Outer Gold Frame
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(22, 34, W - 44, H - 56);
+
+        // Official Olympic Logo in Header
+        if (logoImg) {
+          drawRoundedRect(ctx, padX, 54, 152, 152, 18);
+          ctx.fillStyle = '#040914';
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.save();
+          drawRoundedRect(ctx, padX + 6, 60, 140, 140, 14);
+          ctx.clip();
+          ctx.drawImage(logoImg, padX + 6, 60, 140, 140);
+          ctx.restore();
+        }
+
+        // Header Text
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 20px Inter, Arial, sans-serif';
+        orgLines.forEach((line, i) => ctx.fillText(line, textCenterX, 78 + i * 26));
+
+        const titleY = 78 + orgLines.length * 26 + 44;
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 62px Inter, Arial, sans-serif';
+        ctx.fillText('FRIENDS OLYMPIC 2027', textCenterX, titleY);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '700 22px Inter, Arial, sans-serif';
+        ctx.fillText('Venue: ' + state.settings.venueText + '   |   Dates: ' + state.settings.datesText, textCenterX, titleY + 38);
+
+        // Subtitle Banner Pill
+        const subY = headerBottomY + 18;
+        drawRoundedRect(ctx, padX, subY, innerW, subtitleH, 14);
+        ctx.fillStyle = '#dc2626';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 24px Inter, Arial, sans-serif';
+        subtitleLines.forEach((line, i) => ctx.fillText(line, W / 2, subY + 35 + i * 30));
+
+        // Render ALL Events in Full
+        if (cardLayouts.length === 0) {
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '700 28px Inter, Arial, sans-serif';
+          ctx.fillText('No events added for this filter yet.', W / 2, eventsStartY + 60);
+        } else {
+          cardLayouts.forEach(item => {
+            const { sp, y, h, nameLines, divLines, divPillW, divPillH, metaLines, ruleLines } = item;
+            const hex = getDivisionHexColor(sp.division, sp.name);
+
+            drawRoundedRect(ctx, padX, y, innerW, h, 14);
+            ctx.fillStyle = 'rgba(13, 27, 56, 0.96)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(251, 191, 36, 0.30)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Left Division Color Accent Bar
+            ctx.fillStyle = hex;
+            ctx.fillRect(padX, y + 8, 10, h - 16);
+
+            let cy = y + 36;
+            const leftX = padX + cardPadX;
+
+            // Event Name (full, wrapped)
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '900 26px Inter, Arial, sans-serif';
+            nameLines.forEach(ln => {
+              ctx.fillText(ln, leftX, cy);
+              cy += 32;
+            });
+
+            // Status tag top-right
+            const statusText = isRegistrationEligible(sp) ? (sp.open ? 'REG OPEN' : 'REG CLOSED') : 'SCHEDULED';
+            ctx.textAlign = 'right';
+            ctx.fillStyle = isRegistrationEligible(sp) ? (sp.open ? '#34d399' : '#94a3b8') : '#fde68a';
+            ctx.font = '800 16px Inter, Arial, sans-serif';
+            ctx.fillText(statusText, padX + innerW - 22, y + 34);
+
+            // Highlighted Division Badge (full, color-coded)
+            ctx.textAlign = 'left';
+            drawRoundedRect(ctx, leftX, cy - 18, divPillW, divPillH, 8);
+            ctx.fillStyle = hex;
+            ctx.fill();
+            ctx.fillStyle = '#040914';
+            ctx.font = '800 18px Inter, Arial, sans-serif';
+            divLines.forEach((ln, idx) => {
+              ctx.fillText(ln, leftX + 14, cy + 5 + idx * 24);
+            });
+            cy += divPillH + 10;
+
+            // Category, Full Date Range & Reporting Time
+            ctx.fillStyle = '#fde68a';
+            ctx.font = '700 19px Inter, Arial, sans-serif';
+            metaLines.forEach(ln => {
+              ctx.fillText(ln, leftX, cy);
+              cy += 25;
+            });
+
+            // Event-Specific Terms & Conditions / Rules (in FULL)
+            if (ruleLines.length) {
+              cy += 4;
+              drawRoundedRect(ctx, leftX - 4, cy - 18, cardContentW + 6, ruleLines.length * 23 + 16, 8);
+              ctx.fillStyle = 'rgba(4, 9, 20, 0.72)';
+              ctx.fill();
+              ctx.fillStyle = '#e2e8f0';
+              ctx.font = '500 17px Inter, Arial, sans-serif';
+              ruleLines.forEach(ln => {
+                ctx.fillText(ln, leftX + 6, cy + 2);
+                cy += 23;
+              });
+            }
+          });
+        }
+
+        // Render FULL Official Terms & Conditions Section
+        if (termsH > 0) {
+          drawRoundedRect(ctx, padX, termsTopY, innerW, termsH, 16);
+          ctx.fillStyle = 'rgba(7, 16, 36, 0.96)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '900 22px Inter, Arial, sans-serif';
+          ctx.fillText('OFFICIAL TERMS & CONDITIONS (MANDATORY FOR ALL ATHLETES)', padX + termsPadX, termsTopY + 38);
+
+          ctx.fillStyle = '#e2e8f0';
+          ctx.font = '500 18px Inter, Arial, sans-serif';
+          let ty = termsTopY + 70;
+          wrappedTerms.forEach(lines => {
+            lines.forEach(ln => {
+              ctx.fillText(ln, padX + termsPadX, ty);
+              ty += 25;
+            });
+            ty += 8;
+          });
+        }
+
+        // Bottom Registration & Inquiry Helpline Banner
+        drawRoundedRect(ctx, padX, footerTopY, innerW, footerH, 16);
+        const fGrad = ctx.createLinearGradient(padX, footerTopY, padX + innerW, footerTopY);
+        fGrad.addColorStop(0, '#991b1b');
+        fGrad.addColorStop(1, '#b45309');
+        ctx.fillStyle = fGrad;
+        ctx.fill();
+
+        const cName = state.settings.contactName || 'Mr. Bidesh Gorai';
+        const cPhone = state.settings.contactPhone || '9749184868';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '800 21px Inter, Arial, sans-serif';
+        ctx.fillText('FOR PLAYER / TEAM REGISTRATION & INQUIRY', W / 2, footerTopY + 36);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 34px Inter, Arial, sans-serif';
+        ctx.fillText(cName.toUpperCase() + '  •  ' + cPhone, W / 2, footerTopY + 76);
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = '600 17px Inter, Arial, sans-serif';
+        ctx.fillText('Venue: ' + state.settings.venueText + '   •   FRIENDS OLYMPIC 2027', W / 2, footerTopY + 100);
+      }
+
+      function downloadPosterJpg() {
+        const canvas = document.getElementById('posterPreviewCanvas');
+        renderPosterCanvas(canvas, () => {
+          const { type, val } = getFilteredExportEvents();
+          const fmt = document.getElementById('expPosterFormat').value || 'square';
+          const link = document.createElement('a');
+          link.download = ('Friends_Olympic_2027_' + type + '_' + val + '_' + fmt + '.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+          link.href = canvas.toDataURL('image/jpeg', 0.92);
+          link.click();
+          showToast('Event Poster JPG downloaded with Official Logo!');
+        });
+      }
+
+      function downloadSchedulePdf() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library still loading — please try again in a second');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const { subtitle, list, type, val } = getFilteredExportEvents();
+        const cName = state.settings.contactName || 'Mr. Bidesh Gorai';
+        const cPhone = state.settings.contactPhone || '9749184868';
+
+        loadOfficialLogo((logoImg) => {
+          const logoUrl = getLogoDataUrl(logoImg);
+          // Header Band
+          doc.setFillColor(7, 16, 36);
+          doc.rect(0, 0, 210, 36, 'F');
+          if (logoUrl) {
+            doc.addImage(logoUrl, 'PNG', 12, 4, 28, 28);
+          }
+          doc.setTextColor(251, 191, 36);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(20);
+          doc.text('FRIENDS OLYMPIC 2027', logoUrl ? 115 : 105, 14, { align: 'center' });
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.text('Organised by Netaji Eye Hospital • In Association with FRIENDS & NDC Foundation', 105, 21, { align: 'center' });
+        doc.setTextColor(253, 230, 138);
+        doc.text('Venue: ' + state.settings.venueText + '  |  Dates: ' + state.settings.datesText, 105, 28, { align: 'center' });
+
+        // Subtitle Banner
+        doc.setFillColor(185, 28, 28);
+        doc.rect(12, 41, 186, 9, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(11);
+        doc.text(subtitle, 105, 47, { align: 'center' });
+
+        // Table Header
+        let y = 57;
+        doc.setFillColor(21, 40, 82);
+        doc.rect(12, y, 186, 8, 'F');
+        doc.setTextColor(253, 230, 138);
+        doc.setFontSize(9);
+        doc.text('#', 15, y + 5.5);
+        doc.text('Event Name', 23, y + 5.5);
+        doc.text('Division', 76, y + 5.5);
+        doc.text('Category', 124, y + 5.5);
+        doc.text('Date & Time', 156, y + 5.5);
+        y += 10;
+
+        doc.setFont('helvetica', 'normal');
+        if (!list.length) {
+          doc.setTextColor(80, 80, 80);
+          doc.text('No events scheduled under this filter yet.', 15, y + 6);
+        } else {
+          list.forEach((sp, idx) => {
+            if (y > 265) {
+              doc.addPage();
+              y = 20;
+            }
+            if (idx % 2 === 0) {
+              doc.setFillColor(245, 247, 252);
+              doc.rect(12, y - 4, 186, 9, 'F');
+            }
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.text(String(idx + 1), 15, y + 1.5);
+            doc.text(String(sp.name || '').slice(0, 26), 23, y + 1.5);
+            doc.setFont('helvetica', 'normal');
+            doc.text(String(sp.division || 'Open').slice(0, 24), 76, y + 1.5);
+            doc.text(normalizeCategory(sp.category).slice(0, 16), 124, y + 1.5);
+            doc.text((formatEventDateRange(sp.startDate, sp.endDate) + ' (' + (sp.time || '9:00 AM') + ')').slice(0, 26), 156, y + 1.5);
+            y += 8;
+            if (sp.terms && sp.terms.trim()) {
+              doc.setFontSize(7.5);
+              doc.setTextColor(71, 85, 105);
+              const rLines = doc.splitTextToSize('Rules: ' + sp.terms.trim(), 176);
+              rLines.forEach(rl => {
+                if (y > 268) { doc.addPage(); y = 20; }
+                doc.text(rl, 23, y);
+                y += 4;
+              });
+              y += 3;
+            }
+          });
+        }
+
+        // General Terms & Conditions block in PDF
+        if (state.generalTerms && state.generalTerms.length) {
+          y += 6;
+          if (y > 250) { doc.addPage(); y = 20; }
+          doc.setFillColor(21, 40, 82);
+          doc.rect(12, y, 186, 8, 'F');
+          doc.setTextColor(253, 230, 138);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.text('OFFICIAL TERMS & CONDITIONS', 15, y + 5.5);
+          y += 12;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8);
+          doc.setTextColor(30, 41, 59);
+          state.generalTerms.forEach((t, i) => {
+            const lines = doc.splitTextToSize((i + 1) + '. ' + t, 182);
+            lines.forEach(ln => {
+              if (y > 270) { doc.addPage(); y = 20; }
+              doc.text(ln, 14, y);
+              y += 4.2;
+            });
+            y += 1.5;
+          });
+        }
+
+        // Helpline Footer
+        doc.setFillColor(7, 16, 36);
+        doc.rect(0, 280, 210, 17, 'F');
+        doc.setTextColor(251, 191, 36);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text('Player / Team Registration & Inquiry: ' + cName + ' — ' + cPhone, 105, 290, { align: 'center' });
+
+          doc.save(('Friends_Olympic_2027_' + type + '_' + val + '.pdf').replace(/[^a-zA-Z0-9._-]/g, '_'));
+          showToast('Official Schedule PDF downloaded!');
+        });
+      }
+
+      function downloadOfficialExcel() {
+        if (!window.XLSX) {
+          showToast('Excel library unavailable — use CSV export instead');
+          return;
+        }
+        const wb = window.XLSX.utils.book_new();
+
+        const playerRows = state.players.map((p, idx) => ({
+          'Sl No': idx + 1,
+          'Registration No': p.id,
+          'Athlete Name': p.name,
+          'Father / Guardian': p.guardian,
+          'Mobile / WhatsApp': p.mobile,
+          'Date of Birth': p.dob,
+          'Age': p.age,
+          'Gender': p.gender,
+          'Village / Address': p.address,
+          'Registered Events': (p.sports || []).join(', '),
+          'Team / Club': p.teamName || '',
+          'ID Verification': p.idSummary,
+          'Status': p.status
+        }));
+        const wsPlayers = window.XLSX.utils.json_to_sheet(playerRows.length ? playerRows : [{ 'Notice': 'No players registered yet' }]);
+        window.XLSX.utils.book_append_sheet(wb, wsPlayers, 'Registered Players');
+
+        const eventRows = state.sports.map((sp, idx) => ({
+          'Sl No': idx + 1,
+          'Event Name': sp.name,
+          'Category': normalizeCategory(sp.category),
+          'Division': sp.division || 'Open',
+          'Start Date': sp.startDate || 'TBA',
+          'End Date': sp.endDate || sp.startDate || 'TBA',
+          'Reporting Time': sp.time || '9:00 AM',
+          'Online Reg Eligible': isRegistrationEligible(sp) ? 'Yes' : 'No',
+          'Status': sp.open ? 'Open' : 'Closed',
+          'Registered Count': getSportPlayerCount(sp),
+          'Terms & Rules': sp.terms || ''
+        }));
+        const wsEvents = window.XLSX.utils.json_to_sheet(eventRows.length ? eventRows : [{ 'Notice': 'No events added yet' }]);
+        window.XLSX.utils.book_append_sheet(wb, wsEvents, 'Events Schedule');
+
+        const divRows = ALL_OFFICIAL_DIVISIONS.map(d => {
+          const matching = state.sports.filter(sp => matchesDivisionFilter(sp, d));
+          const regTotal = matching.reduce((sum, sp) => sum + getSportPlayerCount(sp), 0);
+          return { 'Division': d, 'Events Count': matching.length, 'Total Entries': regTotal };
+        });
+        const wsDiv = window.XLSX.utils.json_to_sheet(divRows);
+        window.XLSX.utils.book_append_sheet(wb, wsDiv, 'Division Summary');
+
+        window.XLSX.writeFile(wb, 'Friends_Olympic_2027_Official_Data.xlsx');
+        showToast('Official Excel (.xlsx) downloaded!');
+      }
+
+      function renderPlayerCardCanvas(player, onDone) {
+        loadOfficialLogo((logoImg) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 900;
+          canvas.height = 540;
+          const ctx = canvas.getContext('2d');
+
+          // Card Background
+          const bg = ctx.createLinearGradient(0, 0, 900, 540);
+          bg.addColorStop(0, '#040914');
+          bg.addColorStop(1, '#0d1b38');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 900, 540);
+
+          // Top Gold-Crimson Bar
+          const bar = ctx.createLinearGradient(0, 0, 900, 0);
+          bar.addColorStop(0, '#b91c1c');
+          bar.addColorStop(1, '#d97706');
+          ctx.fillStyle = bar;
+          ctx.fillRect(0, 0, 900, 92);
+
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(12, 12, 876, 516);
+
+          // Official Olympic Logo in Top-Left of Card Header
+          let titleX = 34;
+          if (logoImg) {
+            drawRoundedRect(ctx, 26, 18, 66, 66, 12);
+            ctx.fillStyle = '#040914';
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.save();
+            drawRoundedRect(ctx, 29, 21, 60, 60, 10);
+            ctx.clip();
+            ctx.drawImage(logoImg, 29, 21, 60, 60);
+            ctx.restore();
+            titleX = 106;
+          }
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 32px Inter, Arial, sans-serif';
+          ctx.fillText('FRIENDS OLYMPIC 2027', titleX, 50);
+          ctx.fillStyle = '#fde68a';
+          ctx.font = '700 15px Inter, Arial, sans-serif';
+          ctx.fillText('OFFICIAL ATHLETE IDENTITY CARD • ' + state.settings.venueText.toUpperCase(), titleX, 75);
+
+        // Registration No. Box (Top Right)
+        drawRoundedRect(ctx, 640, 22, 230, 48, 10);
+        ctx.fillStyle = '#040914';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 12px Inter, Arial, sans-serif';
+        ctx.fillText('REGISTRATION NO.', 755, 39);
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '900 20px Inter, Arial, sans-serif';
+        ctx.fillText(player.id, 755, 62);
+
+        // Details
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 32px Inter, Arial, sans-serif';
+        ctx.fillText(player.name, 250, 155);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 19px Inter, Arial, sans-serif';
+        ctx.fillText('S/o / D/o: ' + (player.guardian || '-') + '   |   ' + player.gender + ', Age ' + player.age, 250, 192);
+        ctx.fillText('Mobile: +91 ' + player.mobile + '   |   ' + (player.address || ''), 250, 224);
+
+        drawRoundedRect(ctx, 250, 250, 616, 132, 12);
+        ctx.fillStyle = 'rgba(4, 9, 20, 0.85)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '800 15px Inter, Arial, sans-serif';
+        ctx.fillText('REGISTERED EVENTS / DIVISIONS', 270, 278);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 20px Inter, Arial, sans-serif';
+        const spStr = (player.sports || []).join(', ');
+        ctx.fillText(spStr.slice(0, 52), 270, 310);
+        if (spStr.length > 52) ctx.fillText(spStr.slice(52, 104), 270, 338);
+        ctx.fillStyle = '#34d399';
+        ctx.font = '700 16px Inter, Arial, sans-serif';
+        ctx.fillText('Status: ' + (player.status || 'Pending') + '   •   ' + (player.idSummary || ''), 270, 368);
+
+        // Footer Helpline
+        const cName = state.settings.contactName || 'Mr. Bidesh Gorai';
+        const cPhone = state.settings.contactPhone || '9749184868';
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '600 15px Inter, Arial, sans-serif';
+        ctx.fillText('Organised by Netaji Eye Hospital • In Association with FRIENDS & NDC Foundation', 34, 466);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '800 18px Inter, Arial, sans-serif';
+        ctx.fillText('Helpline & Inquiry: ' + cName + ' — ' + cPhone, 34, 498);
+
+        // Photo Box
+        drawRoundedRect(ctx, 36, 118, 188, 224, 14);
+        ctx.fillStyle = '#071024';
+        ctx.fill();
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const finish = () => onDone(canvas);
+        if (player.photo && player.photo.startsWith('data:image')) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.save();
+            drawRoundedRect(ctx, 39, 121, 182, 218, 12);
+            ctx.clip();
+            ctx.drawImage(img, 39, 121, 182, 218);
+            ctx.restore();
+            finish();
+          };
+          img.onerror = finish;
+          img.src = player.photo;
+        } else {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fbbf24';
+          ctx.font = '800 20px Inter, Arial, sans-serif';
+          ctx.fillText('ATHLETE', 130, 222);
+          ctx.fillText('PHOTO', 130, 250);
+          finish();
+        }
+        });
+      }
+
+      function downloadPlayerCardJpg(player) {
+        renderPlayerCardCanvas(player, (canvas) => {
+          const link = document.createElement('a');
+          link.download = ('Card_' + player.id + '_' + player.name + '.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+          link.href = canvas.toDataURL('image/jpeg', 0.92);
+          link.click();
+          showToast('Player ID Card JPG downloaded!');
+        });
+      }
+
+      function downloadPlayerCardPdf(player) {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library unavailable');
+          return;
+        }
+        renderPlayerCardCanvas(player, (canvas) => {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: [150, 90] });
+          doc.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', 0, 0, 150, 90);
+          doc.save(('Card_' + player.id + '_' + player.name + '.pdf').replace(/[^a-zA-Z0-9._-]/g, '_'));
+          showToast('Player ID Card PDF downloaded!');
+        });
+      }
+
+      function downloadRegNoSheetPdf() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library unavailable');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+        const cName = state.settings.contactName || 'Mr. Bidesh Gorai';
+        const cPhone = state.settings.contactPhone || '9749184868';
+
+        loadOfficialLogo((logoImg) => {
+          const logoUrl = getLogoDataUrl(logoImg);
+          doc.setFillColor(7, 16, 36);
+          doc.rect(0, 0, 297, 26, 'F');
+          if (logoUrl) {
+            doc.addImage(logoUrl, 'PNG', 10, 3, 20, 20);
+          }
+          doc.setTextColor(251, 191, 36);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(16);
+        doc.text('FRIENDS OLYMPIC 2027 — OFFICIAL PLAYER REGISTRATION NUMBER SHEET', 148.5, 11, { align: 'center' });
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9);
+        doc.text('Venue: ' + state.settings.venueText + '  |  Inquiry: ' + cName + ' (' + cPhone + ')', 148.5, 19, { align: 'center' });
+
+        let y = 34;
+        doc.setFillColor(21, 40, 82);
+        doc.rect(10, y, 277, 8, 'F');
+        doc.setTextColor(253, 230, 138);
+        doc.setFontSize(9);
+        doc.text('Reg No.', 13, y + 5.5);
+        doc.text('Athlete Name', 45, y + 5.5);
+        doc.text('Mobile', 98, y + 5.5);
+        doc.text('Village / Address', 128, y + 5.5);
+        doc.text('Events / Division', 175, y + 5.5);
+        doc.text('Chest No / Sign', 252, y + 5.5);
+        y += 10;
+
+        doc.setFont('helvetica', 'normal');
+        if (!state.players.length) {
+          doc.setTextColor(80, 80, 80);
+          doc.text('No players registered yet.', 14, y + 6);
+        } else {
+          state.players.forEach((p, idx) => {
+            if (y > 192) { doc.addPage(); y = 20; }
+            if (idx % 2 === 0) {
+              doc.setFillColor(245, 247, 252);
+              doc.rect(10, y - 4, 277, 9, 'F');
+            }
+            doc.setTextColor(15, 23, 42);
+            doc.setFont('helvetica', 'bold');
+            doc.text(String(p.id).slice(0, 16), 13, y + 1.5);
+            doc.setFont('helvetica', 'normal');
+            doc.text((p.name + ' (' + p.age + 'y)').slice(0, 26), 45, y + 1.5);
+            doc.text(String(p.mobile || ''), 98, y + 1.5);
+            doc.text(String(p.address || '').slice(0, 22), 128, y + 1.5);
+            doc.text((p.sports || []).join(', ').slice(0, 38), 175, y + 1.5);
+            doc.text('_______________', 252, y + 1.5);
+            y += 9;
+          });
+        }
+          doc.save('Friends_Olympic_2027_Player_Reg_No_Sheet.pdf');
+          showToast('Player Registration Number Sheet PDF downloaded!');
+        });
+      }
+
+      function downloadAllCardsPdf() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('PDF library unavailable');
+          return;
+        }
+        if (!state.players.length) {
+          showToast('No registered players yet');
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const slots = [
+          [10, 15], [108, 15],
+          [10, 82], [108, 82],
+          [10, 149], [108, 149],
+          [10, 216], [108, 216]
+        ];
+        let idx = 0;
+        const nextCard = () => {
+          if (idx >= state.players.length) {
+            doc.save('Friends_Olympic_2027_All_Athlete_Cards.pdf');
+            showToast('All Athlete ID Cards PDF downloaded!');
+            return;
+          }
+          if (idx > 0 && idx % 8 === 0) doc.addPage();
+          const [x, y] = slots[idx % 8];
+          renderPlayerCardCanvas(state.players[idx], (canvas) => {
+            doc.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', x, y, 92, 56);
+            idx++;
+            nextCard();
+          });
+        };
+        nextCard();
+      }
+
+      // Wire Export Studio Controls
+      document.getElementById('expScopeType').addEventListener('change', populateExportControls);
+      document.getElementById('expScopeValue').addEventListener('change', () => renderPosterCanvas(document.getElementById('posterPreviewCanvas')));
+      document.getElementById('expPosterFormat').addEventListener('change', () => renderPosterCanvas(document.getElementById('posterPreviewCanvas')));
+      document.getElementById('previewPosterBtn').addEventListener('click', () => {
+        renderPosterCanvas(document.getElementById('posterPreviewCanvas'));
+        showToast('Poster preview refreshed');
+      });
+      document.getElementById('downloadPosterJpgBtn').addEventListener('click', downloadPosterJpg);
+      document.getElementById('downloadSchedulePdfBtn').addEventListener('click', downloadSchedulePdf);
+      document.getElementById('downloadOfficialExcelBtn').addEventListener('click', downloadOfficialExcel);
+      document.getElementById('exportXlsxQuickBtn').addEventListener('click', downloadOfficialExcel);
+      document.getElementById('downloadRegNoSheetPdfBtn').addEventListener('click', downloadRegNoSheetPdf);
+      document.getElementById('downloadAllCardsPdfBtn').addEventListener('click', downloadAllCardsPdf);
+      document.getElementById('downloadSingleCardJpgBtn').addEventListener('click', () => {
+        const id = document.getElementById('expPlayerSelect').value;
+        const p = state.players.find(item => item.id === id);
+        if (!p) { showToast('Please select a player first'); return; }
+        downloadPlayerCardJpg(p);
+      });
+      document.getElementById('downloadSingleCardPdfBtn').addEventListener('click', () => {
+        const id = document.getElementById('expPlayerSelect').value;
+        const p = state.players.find(item => item.id === id);
+        if (!p) { showToast('Please select a player first'); return; }
+        downloadPlayerCardPdf(p);
       });
 
       // Init
